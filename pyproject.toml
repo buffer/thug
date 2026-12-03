@@ -16,7 +16,7 @@ authors = [
 maintainers = [
     { name  = "Angelo Dell'Aera", email = "angelo.dellaera@honeynet.org" },
 ]
-license = {text = "GPLv2"}
+license = "GPL-2.0-only"
 requires-python = ">=3.11"
 dynamic = [
     "version",
@@ -25,7 +25,6 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
     "Operating System :: POSIX :: Linux",
     "Operating System :: MacOS :: MacOS X",
     "Programming Language :: Python :: 3",
@@ -38,18 +37,18 @@ classifiers = [
 dependencies = [
     "appdirs==1.4.4",
     "beautifulsoup4==4.15.0",
-    "charset-normalizer==3.5.2",
+    "charset-normalizer==3.5.3",
     "cssutils==2.15.0",
     "dhash==1.4",
     "html5lib==1.1",
-    "lxml==6.1.3",
+    "lxml==6.2.1",
     "networkx==3.6.1; python_version == '3.11'",
     "networkx==3.7; python_version > '3.11'",
     "pefile==2024.8.26",
     "pillow==13.0.0",
     "promise==2.3",
     "pylibemu==1.0",
-    "pymongo==4.19.0",
+    "pymongo==4.20.2",
     "pysocks==1.7.1",
     "python-magic==0.4.27",
     "rarfile==4.5",
