@@ -9,9 +9,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.11', '3.12', '3.13']
-        os: [macos-26, xcode-27]
-
+        python-version: ['3.11', '3.12', '3.13', '3.14', '3.15']
+        os: [macos-26]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
