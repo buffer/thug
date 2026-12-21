@@ -36,14 +36,16 @@ WebAssembly, and runs on Windows 7 or later, macOS 10.12+, and Linux systems tha
 x64, IA-32, ARM, or MIPS processors. V8 can run standalone, or can be embedded into any
 C++ application.
 
-STPyV8 (https://github.com/cloudflare/stpyv8/) is a Python/C++ wrapper that allows
-interoperability between Python 3 and JavaScript running Google's V8 engine. STPyV8 is a
-fork of the original PyV8 project, with code changed to work with the latest V8 engine and
-Python 3. STPyV8 links with Google V8 built as a static library. Currently the library
-builds on Linux, MacOS and Microsoft Windows.
+spiv (https://github.com/buffer/spiv/) is a Python/C++ wrapper that allows interoperability
+between Python 3 and JavaScript running Google's V8 engine. spiv is a fork of STPyV8
+(https://github.com/cloudflare/stpyv8) - which is a fork of the original PyV8
+(https://code.google.com/archive/p/pyv8/) project.
+
+spiv links with Google V8 built as a static library and currently builds on Linux x64,
+Linux ARM64, MacOS ARM64, MacOS x64 and Windows x64.
 
 Recent Thug versions support just Python 3.11+. If you are installing a recent Thug version
-(and you should really do that) you'll end up installing STPyV8 with no further action
+(and you should really do that) you'll end up installing spiv with no further action
 required.
 
 

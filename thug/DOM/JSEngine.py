@@ -21,7 +21,7 @@ import logging
 import configparser
 
 try:
-    import STPyV8 as V8
+    import spiv as V8
 except ImportError:  # pragma: no cover
     import PyV8 as V8
 
