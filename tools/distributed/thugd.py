@@ -77,8 +77,7 @@ class Thugd:
 
         channel.queue_declare(queue=self.queue, durable=True)
         print(
-            "[*] Waiting for messages on %s %s (press CTRL+C to exit)"
-            % (
+            "[*] Waiting for messages on {} {} (press CTRL+C to exit)".format(
                 self.host,
                 self.queue,
             )
@@ -117,7 +116,7 @@ class Thugd:
             ),
         )
 
-        print("[x] Sent %r" % (message,))
+        print("[x] Sent {!r}".format(message))
         connection.close()
 
     def copy_to_result(self, frompath, job):
@@ -171,7 +170,7 @@ class Thugd:
         self.send_results(res)
 
     def callback(self, ch, method, properties, body):
-        print("[x] Received %r" % (body,))
+        print("[x] Received {!r}".format(body))
 
         if not self.clear:
             self.process(json.loads(body))

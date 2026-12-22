@@ -82,7 +82,7 @@ class MongoUtils:
                 continue
 
             url = urls[0]["url"]
-            print("%s\t| %s\t| %s" % (analysis["_id"], url, analysis["timestamp"]))
+            print("{}\t| {}\t| {}".format(analysis["_id"], url, analysis["timestamp"]))
 
     def remove_analysis(self, analysis):
         analysis_id = analysis["_id"]

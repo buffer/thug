@@ -126,13 +126,13 @@ class TestThugLogging:
 
         log.ThugOpts.cert_logging = True
         thug_logging.log_certificate("url", self.cert)
-        assert "%s" % (self.cert,) in caplog.text
+        assert "{}".format(self.cert) in caplog.text
 
         log.ThugOpts.verbose = False
 
     def test_log_honeyagent(self):
         log.ThugOpts.file_logging = True
-        path = "%s.json" % (self.sample["md5"],)
+        path = "{}.json".format(self.sample["md5"])
         thug_logging.log_honeyagent(os.getcwd(), self.sample, self.content)
         assert self.content in open(path, "rb").read()
 
