@@ -1,5 +1,8 @@
+# ruff: noqa: SIM115
+
 import logging
 import os
+from typing import ClassVar
 
 import thug
 from thug.Classifier.SampleClassifier import SampleClassifier
@@ -29,7 +32,7 @@ class TestThugLogging:
     content = b"sample, content"
     cwd_path = os.path.dirname(os.path.realpath(__file__))
     jar_path = os.path.join(cwd_path, os.pardir, "test_files/sample.jar")
-    sample = {
+    sample: ClassVar[dict] = {
         "sha1": "b13d13733c4c9406fd0e01485bc4a34170b7d326",
         "sha256": "459bf0aeda19633c8e757c05ee06b8121a51217cea69ce60819bb34092a296a0",
         "type": "JAR",

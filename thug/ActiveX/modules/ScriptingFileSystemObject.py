@@ -57,10 +57,7 @@ def FileExists(self, filespec):  # pylint:disable=unused-argument
     if filespec.lower() in win32_files:
         return True
 
-    if getattr(log, "TextFiles", None) and filespec in log.TextFiles:
-        return True
-
-    return False
+    return getattr(log, "TextFiles", None) and filespec in log.TextFiles
 
 
 def FolderExists(self, folder):  # pylint:disable=unused-argument

@@ -1,5 +1,6 @@
 import json
 import os
+from typing import ClassVar
 
 from thug.Logging.modules.Mapper import DictDiffer, Mapper
 
@@ -13,8 +14,8 @@ class TestDictDiffer:
                 3) k5 key is removed
     """
 
-    curr_dict = {"k1": "v1", "k2": "v2", "k3": "v3", "k4": "v4"}
-    past_dict = {"k1": "v2", "k2": "v2", "k4": "v4", "k5": "v5"}
+    curr_dict: ClassVar[dict] = {"k1": "v1", "k2": "v2", "k3": "v3", "k4": "v4"}
+    past_dict: ClassVar[dict] = {"k1": "v2", "k2": "v2", "k4": "v4", "k5": "v5"}
     dict_differ = DictDiffer(curr_dict, past_dict)
 
     def test_added(self):

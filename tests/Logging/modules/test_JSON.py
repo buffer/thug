@@ -1,8 +1,8 @@
-# coding=utf-8
 import io
 import logging
 import os
 import shutil
+from typing import ClassVar
 
 import thug
 from thug.Encoding.Encoding import Encoding
@@ -32,7 +32,7 @@ class TestJSON:
     data = "sample-data"
     desc = "sample-desc"
 
-    file_data = {
+    file_data: ClassVar[dict] = {
         "content": data,
         "status": 200,
         "md5": "ba4ba63ec75693aedfebc7299a4f7661",

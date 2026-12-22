@@ -685,7 +685,7 @@ class TestMiscSamplesChrome:
         sample = os.path.join(self.misc_path, "testFrame.html")
         expected = [
             "[frame redirection]",
-            "Alert Text: https://buffer.github.io/thug/"
+            "Alert Text: https://buffer.github.io/thug/",
             "Alert Text: data:text/html,<script>alert('Hello world');</script>",
         ]
 

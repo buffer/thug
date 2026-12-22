@@ -20,6 +20,7 @@ import operator
 import re
 import types
 from urllib.parse import unquote, urljoin
+from typing import ClassVar
 
 import bs4
 from bs4.element import CData, NavigableString, Script
@@ -71,19 +72,19 @@ class DFT:
         "unload",
     )
 
-    window_on_events = ["on" + e for e in window_events]
+    window_on_events: ClassVar[list] = ["on" + e for e in window_events]
 
     window_storage_events = ("storage",)
-    window_on_storage_events = ["on" + e for e in window_storage_events]
+    window_on_storage_events: ClassVar[list] = ["on" + e for e in window_storage_events]
     _on_events = window_on_events + window_on_storage_events
 
     user_detection_events = (
         "mousemove",
         "scroll",
     )
-    on_user_detection_events = ["on" + e for e in user_detection_events]
+    on_user_detection_events: ClassVar[list] = ["on" + e for e in user_detection_events]
 
-    async_prefetch_tags = ["script", "img"]
+    async_prefetch_tags: ClassVar[list] = ["script", "img"]
 
     def __init__(self, window, **kwds):
         self.window = window

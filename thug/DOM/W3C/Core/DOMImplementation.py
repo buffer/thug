@@ -2,6 +2,8 @@
 
 import logging
 
+from typing import ClassVar
+
 import bs4
 from lxml.html import builder as E
 from lxml.html import tostring
@@ -40,7 +42,7 @@ class DOMImplementation(HTML.HTMLDocument):
 
         return (feature.lower(), version) in DOMImplementation.features
 
-    TAGS = {
+    TAGS: ClassVar[dict] = {
         "html": HTML.HTMLHtmlElement,
         "head": HTML.HTMLHeadElement,
         "link": HTML.HTMLLinkElement,

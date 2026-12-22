@@ -1,5 +1,3 @@
-# coding=utf-8
-
 from thug.Encoding.Encoding import Encoding
 
 encoding = Encoding()

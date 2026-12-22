@@ -24,6 +24,7 @@ import time
 import traceback
 import types
 from urllib.parse import unquote
+from typing import ClassVar
 
 import bs4
 
@@ -47,7 +48,7 @@ log = logging.getLogger("Thug")
 
 
 class Window(JSClass):
-    __symbols__ = set()
+    __symbols__: ClassVar[set] = set()
 
     class Timer:
         max_loops = 3

@@ -32,12 +32,10 @@ class TextStream:
 
     @property
     def AtEndOfStream(self):
-        if self._currentLine in (self._Line,) and self._currentColumn in (
-            self._Column - 1,
-        ):
-            return True
-
-        return False
+        return bool(
+            self._currentLine in (self._Line,)
+            and self._currentColumn in (self._Column - 1,)
+        )
 
     def Read(self, characters):
         consume = characters

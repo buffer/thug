@@ -1,6 +1,6 @@
-# coding=utf-8
 import logging
 import os
+from typing import ClassVar
 
 import pytest
 
@@ -38,7 +38,7 @@ class TestMongoDB:
     desc = "sample-desc"
     cert = "sample-cert"
 
-    file_data = {
+    file_data: ClassVar[dict] = {
         "sha1": "b13d13733c4c9406fd0e01485bc4a34170b7d326",
         "data": data,
         "sha256": "459bf0aeda19633c8e757c05ee06b8121a51217cea69ce60819bb34092a296a0",

@@ -201,7 +201,9 @@ class EventTarget:
         if evtObject._stoppedPropagation:  # pragma: no cover
             return
 
-        capture_listeners, _bubbling_listeners = self._get_listeners(tag.parent, evtType)  # pylint:disable=unused-variable
+        capture_listeners, _bubbling_listeners = self._get_listeners(
+            tag.parent, evtType
+        )  # pylint:disable=unused-variable
         for c in capture_listeners:
             evtObject.currentTarget = tag.parent._node
             self.do_dispatch(c, evtObject)

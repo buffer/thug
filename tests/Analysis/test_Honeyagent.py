@@ -1,7 +1,6 @@
 import logging
 import os
-
-from mock import Mock, patch
+from unittest.mock import Mock, patch
 
 import thug
 from thug.Analysis.honeyagent import HoneyAgent
