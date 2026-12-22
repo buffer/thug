@@ -20,7 +20,7 @@
 # https://w3c.github.io/FileAPI/
 
 from promise import Promise
-import STPyV8
+import spiv
 
 from thug.DOM.JSClass import JSClass
 from thug.DOM.W3C.Core.DOMException import DOMException
@@ -28,7 +28,7 @@ from thug.DOM.W3C.Core.DOMException import DOMException
 
 class Blob(JSClass):
     def __init__(self, array=None, options=None):
-        self.array = STPyV8.JSArray() if array is None else array
+        self.array = spiv.JSArray() if array is None else array
 
         if options is None:
             options = {}
@@ -40,10 +40,10 @@ class Blob(JSClass):
 
     @staticmethod
     def __convert(obj):
-        if isinstance(obj, STPyV8.JSArray):
+        if isinstance(obj, spiv.JSArray):
             return [Blob.__convert(v) for v in obj]
 
-        if isinstance(obj, STPyV8.JSObject):
+        if isinstance(obj, spiv.JSObject):
             return [Blob.__convert(obj.__getattr__(str(k))) for k in obj.__dir__()]
 
         if isinstance(obj, Blob):

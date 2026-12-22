@@ -43,9 +43,9 @@ __image_filter_path__ = os.path.join(__rules_path__, "imagefilter")
 
 
 try:
-    import STPyV8
+    import spiv
 
     __jsengine__ = "Google V8"
-    __jsengine_version__ = getattr(STPyV8, "__version__", "")
+    __jsengine_version__ = getattr(spiv, "__version__", "")
 except ImportError:  # pragma: no cover
     pass

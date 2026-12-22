@@ -32,6 +32,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Security",
 ]
 dependencies = [
@@ -48,14 +49,14 @@ dependencies = [
     "pillow==13.0.0",
     "promise==2.3",
     "pylibemu==1.0",
-    "pymongo==4.20.2",
+    "pymongo==4.20.3",
     "pysocks==1.7.1",
     "python-magic==0.4.27",
     "rarfile==4.5",
     "requests==2.34.2",
     "requests-futures==1.1.0",
     "setuptools>=65.5.1",
-    "stpyv8==13.1.201.22",
+    "spiv==15.9.128.73",
     "yara-python==4.5.4",
     "zope.interface==8.7",
 ]
