@@ -31,7 +31,7 @@ class URLSearchParams(JSClass):
             return
 
         if not isinstance(params, str):
-            for name in params:
+            for name in params.keys():  # noqa: SIM118
                 if name not in self.search_params:
                     self.search_params[name] = []
 
