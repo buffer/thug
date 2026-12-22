@@ -1,3 +1,5 @@
+# ruff: noqa: E731,RUF100
+
 import logging
 import os
 from unittest.mock import Mock, patch
