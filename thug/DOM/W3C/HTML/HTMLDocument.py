@@ -161,7 +161,7 @@ class HTMLDocument(Document):
         from .HTMLCollection import HTMLCollection
 
         nodes = [
-            f for f in self.doc.find_all("a") if "name" in f.attrs and f.attrs["name"]
+            f for f in self.doc.find_all("a") if f.attrs.get("name")
         ]
         return HTMLCollection(self.doc, nodes)
 
@@ -198,7 +198,7 @@ class HTMLDocument(Document):
         nodes = [
             f
             for f in self.doc.find_all(["a", "area"])
-            if "href" in f.attrs and f.attrs["href"]
+            if f.attrs.get("href")
         ]
         return HTMLCollection(self.doc, nodes)
 

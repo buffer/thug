@@ -184,7 +184,7 @@ class JSON:
         if flags is None:
             flags = {}
 
-        if "exploit" in flags and flags["exploit"]:
+        if flags.get("exploit"):
             self.add_behavior_warn(f"[Exploit] {source} -- {method} --> {destination}")
         else:
             self.add_behavior_warn(f"{source} -- {method} --> {destination}")
