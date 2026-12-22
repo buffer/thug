@@ -1,3 +1,5 @@
+# ruff: noqa: SIM115
+
 import json
 import os
 from typing import ClassVar

@@ -1,3 +1,5 @@
+# ruff: noqa: SIM113
+
 import logging
 
 log = logging.getLogger("Thug")

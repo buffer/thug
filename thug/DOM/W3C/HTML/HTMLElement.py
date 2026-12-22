@@ -61,10 +61,10 @@ class HTMLElement(Element):
 
     def __getattr__(self, key):
         if key in log.DFT.handled_on_events:
-            return None
+            return
 
         if key in log.DFT._on_events:
-            return None
+            return
 
         log.info("[HTMLElement] Undefined: %s", key)
         raise AttributeError

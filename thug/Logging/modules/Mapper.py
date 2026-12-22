@@ -22,6 +22,7 @@
 #           - Replace pydot with pygraphviz (Angelo Dell'Aera <angelo.dellaera@honeynet.org>)
 
 import json
+import logging
 import os
 from urllib.parse import urlparse
 
@@ -31,6 +32,8 @@ try:
     PYGRAPHVIZ_MODULE = True
 except ImportError:  # pragma: no cover
     PYGRAPHVIZ_MODULE = False
+
+log = logging.getLogger("Thug")
 
 
 class DictDiffer:
@@ -56,14 +59,10 @@ class DictDiffer:
         return self.set_past - self.intersect
 
     def changed(self):
-        return {
-            o for o in self.intersect if self.past_dict[o] != self.current_dict[o]
-        }
+        return {o for o in self.intersect if self.past_dict[o] != self.current_dict[o]}
 
     def unchanged(self):
-        return {
-            o for o in self.intersect if self.past_dict[o] == self.current_dict[o]
-        }
+        return {o for o in self.intersect if self.past_dict[o] == self.current_dict[o]}
 
     def anychange(self):
         return self.added() or self.removed() or self.changed()
@@ -313,8 +312,8 @@ class Mapper:
         try:
             self.graph.layout(prog="dot")
             self.graph.draw(self.svgfile, format="svg")
-        except Exception:  # pragma: no cover  # noqa: BLE001
-            pass
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
+            log.warning("[write_svg] Error: %s", str(e))
 
     def activate(self, conto):
         """

@@ -37,5 +37,5 @@ class SchemeHandler:
 
         try:
             log.URLClassifier.classify(url)
-        except Exception:  # pragma: no cover  # noqa: BLE001
-            pass
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
+            log.warning("[handle_res] Error: %s", str(e))

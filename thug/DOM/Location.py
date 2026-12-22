@@ -80,8 +80,7 @@ class Location(JSClass):
         return f"{self.parts.scheme}:"
 
     def set_protocol(self, protocol):
-        if protocol.endswith(":"):
-            protocol = protocol[:-1]
+        protocol = protocol.removesuffix(":")
 
         if protocol in (self.parts.scheme,):
             return

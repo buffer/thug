@@ -36,5 +36,7 @@ def ShellExecute(self, sFile, vArguments="", vDirectory="", vOperation="open", v
 
         try:
             self._window._navigator.fetch(url, redirect_type="ShellExecute")
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as e:  # noqa: BLE001
+            log.ThugLogging.add_behavior_warn(
+                f"[Shell.Application ActiveX] Error: {e!s}"
+            )

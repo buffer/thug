@@ -53,8 +53,8 @@ def _doRun(self, p, stage):
     try:
         pefile.PE(data=p, fast_load=True)
         return
-    except Exception:  # noqa: BLE001
-        pass
+    except Exception as e:  # noqa: BLE001
+        log.ThugLogging.add_behavior_warn(f"[WScript.Shell ActiveX] _doRun error {e!s}")
 
     if not isinstance(p, str):
         return  # pragma: no cover
@@ -101,8 +101,10 @@ def _doRun(self, p, stage):
 
         try:
             response = self._window._navigator.fetch(url, redirect_type="doRun")
-        except Exception:  # pragma: no cover  # noqa: BLE001
-            continue
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
+            log.ThugLogging.add_behavior_warn(
+                f"[WScript.Shell ActiveX] _doRun error {e!s}"
+            )
 
         if response is None or not response.ok:
             continue  # pragma: no cover

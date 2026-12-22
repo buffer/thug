@@ -59,7 +59,7 @@ class TestHoneyAgent:
         with open(jar_path, "rb") as f:
             data = f.read()
 
-        json_data = lambda: {  # noqa: E731
+        json_data = lambda: {
             "result": {
                 "files": {"file": "test"},
                 "yara": {"heuristics": [{"rule": "LocalFileAccess"}]},

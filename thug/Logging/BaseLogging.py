@@ -70,7 +70,7 @@ class BaseLogging:
 
         if os.path.exists(thug_csv):
             with open(thug_csv, encoding="utf-8", mode="r") as fd:
-                for line in fd.readlines():
+                for line in fd:
                     if line == csv_line:
                         return
 

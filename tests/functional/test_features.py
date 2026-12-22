@@ -1,3 +1,5 @@
+# ruff: noqa: S112
+
 import json
 import logging
 import os

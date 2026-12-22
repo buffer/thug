@@ -54,7 +54,7 @@ class HTTPSession:
 
         try:
             self.__check_proxy_alive(url.hostname, url.port)
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             log.critical("[CRITICAL] Proxy not available. Aborting the analysis!")
 
             if log.ThugOpts.raise_for_proxy:
@@ -125,30 +125,21 @@ class HTTPSession:
         return url
 
     def is_download_prevented(self, mimetype=None):
-        if mimetype and mimetype.startswith(self.download_prevented_mimetypes):
-            return True
-
-        return False
+        return bool(mimetype and mimetype.startswith(self.download_prevented_mimetypes))
 
     @staticmethod
     def is_data_uri(url):
         if url.lower().startswith("data:"):
             return True
 
-        if url.startswith(("'", '"')) and url[1:].lower().startswith("data:"):
-            return True  # pragma: no cover
-
-        return False
+        return url.startswith(("'", '"')) and url[1:].lower().startswith("data:")
 
     @staticmethod
     def is_blob_uri(url):
         if url.lower().startswith("blob:"):
             return True
 
-        if url.startswith(("'", '"')) and url[1:].lower().startswith("blob:"):
-            return True  # pragma: no cover
-
-        return False
+        return url.startswith(("'", '"')) and url[1:].lower().startswith("blob:")
 
     def normalize_url(self, window, url):
         url = url.strip()

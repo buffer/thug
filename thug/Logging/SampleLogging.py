@@ -101,8 +101,8 @@ class SampleLogging:
         try:
             with zipfile.ZipFile(jar) as z:
                 result = any(t.endswith(".class") for t in z.namelist())
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as e:  # noqa: BLE001
+            log.warning("[is_jar] Error: %s", str(e))
 
         os.remove(jar)
         return result
@@ -112,7 +112,7 @@ class SampleLogging:
             return False  # pragma: no cover
 
         data = data.encode() if isinstance(data, str) else data
-        return data.startswith(b"CWS") or data.startswith(b"FWS")
+        return data.startswith((b"CWS", b"FWS"))
 
     def is_doc(self, data):
         if len(data) > self.MAX_DOC_FILE_SIZE:

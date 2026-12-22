@@ -99,7 +99,7 @@ class Window(JSClass):
                         self.code()
                     else:
                         ctx.eval(self.code)
-                except Exception as e:  # pragma: no cover  # noqa: BLE001
+                except Exception as e:  # pragma: no cover
                     log.warning("Error while handling timer callback (%s)", str(e))
 
                     if log.ThugOpts.Personality.isIE():
@@ -349,7 +349,7 @@ class Window(JSClass):
 
     def _do_ActiveXObject(self, cls, typename="name"):
         if cls.lower() in ("htmlfile",):
-            setattr(self.doc, "Script", self)
+            self.doc.Script = self
             return self.doc
 
         return _ActiveXObject(self, cls, typename)
@@ -526,7 +526,6 @@ class Window(JSClass):
         selection is a selection object.
         """
         log.warning("[Window] getSelection()")
-        return None
 
     def home(self):
         """
@@ -811,7 +810,7 @@ class Window(JSClass):
         self.location = location
         return 0
 
-    def _execScript(self, code, language="JScript"):  # pylint:disable=useless-return
+    def _execScript(self, code, language="JScript"):
         if log.ThugOpts.code_logging:
             log.ThugLogging.add_code_snippet(code, language, "Contained_Inside")
 
@@ -820,8 +819,6 @@ class Window(JSClass):
 
         if language.lower().startswith("vbs"):
             log.DFT.handle_vbscript_text(code)
-
-        return None
 
     def __init_window_personality(self):
         if log.ThugOpts.Personality.isIE():
@@ -1119,7 +1116,7 @@ class Window(JSClass):
         return _ActiveXObject(self, "microsoft.xmlhttp")
 
     def _DeferredListDataComplete(self):  # pragma: no cover
-        for name in self.context.locals.keys():
+        for name in self.context.locals:
             local = getattr(self.context.locals, name, None)
             if not local:
                 continue
@@ -1196,9 +1193,8 @@ class Window(JSClass):
         for spec in specs.split(","):
             spec = [s.strip() for s in spec.split("=")]
 
-            if len(spec) == 2:
-                if spec[0] in ["width", "height", "left", "top"]:
-                    kwds[spec[0]] = int(spec[1])
+            if len(spec) == 2 and spec[0] in ["width", "height", "left", "top"]:
+                kwds[spec[0]] = int(spec[1])
 
         if name in ["_blank", "_parent", "_self", "_top"]:
             kwds["target"] = name

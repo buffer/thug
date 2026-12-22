@@ -55,7 +55,7 @@ class EventTarget:
         def attachEvent(self, eventType, handler, prio=False):
             return self._attachEvent(eventType, handler, prio)
 
-        setattr(self.__class__, "attachEvent", attachEvent)
+        self.__class__.attachEvent = attachEvent
 
     def __init_event_methods(self):
         self.removeEventListener = self._removeEventListener
@@ -63,7 +63,7 @@ class EventTarget:
         def addEventListener(self, eventType, listener, capture=False):
             return self._addEventListener(eventType, listener, capture)
 
-        setattr(self.__class__, "addEventListener", addEventListener)
+        self.__class__.addEventListener = addEventListener
 
     def __insert_listener(self, eventType, listener, capture, prio):
         # A document element or other object may have more than one event
@@ -122,8 +122,8 @@ class EventTarget:
 
         try:
             self.tag._listeners.remove((eventType, listener, capture))
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as e:  # noqa: BLE001
+            log.warning("[_removeEventListener] Error: %s", str(e))
 
     def _attachEvent(self, eventType, handler, prio=False):
         log.debug("_attachEvent(%s, \n%r)", eventType, handler)

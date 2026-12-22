@@ -172,11 +172,14 @@ class Document(Node, DocumentEvent, DocumentView):
         # Internet Explorer 8 and below also support the syntax
         # document.createElement('<P>')
         if (
-            log.ThugOpts.Personality.isIE()
-            and log.ThugOpts.Personality.browserMajorVersion < 9
+            (
+                log.ThugOpts.Personality.isIE()
+                and log.ThugOpts.Personality.browserMajorVersion < 9
+            )
+            and tagname.startswith("<")
+            and ">" in tagname
         ):
-            if tagname.startswith("<") and ">" in tagname:
-                tagname = tagname[1:].split(">")[0]
+            tagname = tagname[1:].split(">")[0]
 
         return log.DOMImplementation.createHTMLElement(
             self, bs4.Tag(parser=self.doc, name=tagname)
@@ -254,10 +257,7 @@ class Document(Node, DocumentEvent, DocumentView):
             return p in tag.attrs and tag.attrs[p] == elementId
 
         def match_tag(tag, _id):
-            if _match_tag(tag, _id):
-                return True
-
-            return False
+            return bool(_match_tag(tag, _id))
 
         def filter_tags_id(tag):
             return tag.has_attr("id")

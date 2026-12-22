@@ -90,7 +90,7 @@ class DFT:
         self.window = window
         self.window.doc.DFT = self
         self.anchors = []
-        self.forms = kwds["forms"] if "forms" in kwds else []
+        self.forms = kwds.get("forms", [])
         self._context = None
         self.async_prefetcher = AsyncPrefetcher(window)
         log.DFT = self
@@ -403,7 +403,7 @@ class DFT:
         if jnlp is None:
             return  # pragma: no cover
 
-        codebase = jnlp.attrs["codebase"] if "codebase" in jnlp.attrs else ""
+        codebase = jnlp.attrs.get("codebase", "")
 
         log.ThugLogging.add_behavior_warn(
             description="[JNLP Detected]", method="Dynamic Analysis"
@@ -438,18 +438,17 @@ class DFT:
             if name is None:
                 continue  # pragma: no cover
 
-            if name.lower() in ("param",):
-                if all(
-                    p in child.attrs
-                    for p in (
-                        "name",
-                        "value",
-                    )
-                ):
-                    params[child.attrs["name"].lower()] = child.attrs["value"]
+            if name.lower() in ("param",) and all(
+                p in child.attrs
+                for p in (
+                    "name",
+                    "value",
+                )
+            ):
+                params[child.attrs["name"].lower()] = child.attrs["value"]
 
-                    if "type" in child.attrs:
-                        params["type"] = child.attrs["type"]
+                if "type" in child.attrs:
+                    params["type"] = child.attrs["type"]
 
             if name.lower() in ("embed",):
                 self.handle_embed(child)
@@ -658,7 +657,7 @@ class DFT:
             language = script.get("type", None)
 
         if language is None:
-            return getattr(self, "handle_javascript")
+            return getattr(self, "handle_javascript", None)
 
         if language.lower() in (
             "jscript.compact",
@@ -1113,14 +1112,13 @@ class DFT:
         if (
             log.ThugOpts.Personality.isIE()
             and log.ThugOpts.Personality.browserMajorVersion >= 8
-        ):
-            if http_equiv.lower() in ("x-ua-compatible",):
-                self.window.doc.compatible = content
+        ) and http_equiv.lower() in ("x-ua-compatible",):
+            self.window.doc.compatible = content
 
-                if "emulate" in content.lower():
-                    log.ThugLogging.log_classifier(
-                        "x-ua-compatible", log.ThugLogging.url, content
-                    )
+            if "emulate" in content.lower():
+                log.ThugLogging.log_classifier(
+                    "x-ua-compatible", log.ThugLogging.url, content
+                )
 
     def force_handle_meta_x_ua_compatible(self):
         for meta in self.window.doc.doc.find_all("meta"):

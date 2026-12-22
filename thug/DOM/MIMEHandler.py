@@ -302,8 +302,8 @@ class MIMEHandler(dict):
             try:
                 if handler(url, content):
                     return True
-            except Exception:  # pragma: no cover  # noqa: BLE001
-                pass
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
+                log.warning("[handle_fallback] Error: %s", str(e))
 
         return False
 
@@ -321,13 +321,9 @@ class MIMEHandler(dict):
             self.perform_ocr_analysis(url, content)
 
         if self.image_hook_enabled:
-            hook = getattr(self, "handle_image_hook")
-            hook(
-                (
-                    url,
-                    content,
-                )
-            )
+            hook = getattr(self, "handle_image_hook", None)
+            if hook:
+                hook((url, content))
 
         return True
 
@@ -477,14 +473,15 @@ class MIMEHandler(dict):
 
         try:
             soup = bs4.BeautifulSoup(data, "lxml")
-        except Exception:  # pragma: no cover  # noqa: BLE001
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
+            log.warning("[handle_java_jnlp] Error: %s", str(e))
             return
 
         jnlp = soup.find("jnlp")
         if jnlp is None:  # pragma: no cover
             return
 
-        codebase = jnlp.attrs["codebase"] if "codebase" in jnlp.attrs else ""
+        codebase = jnlp.attrs.get("codebase", "")
 
         log.ThugLogging.add_behavior_warn(
             description="[JNLP Detected]", method="Dynamic Analysis"
@@ -502,15 +499,16 @@ class MIMEHandler(dict):
                 log.DFT.window._navigator.fetch(
                     url, headers=headers, redirect_type="JNLP"
                 )
-            except Exception:  # pragma: no cover  # noqa: BLE001
-                pass
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
+                log.warning("[handle_java_jnlp] Error: %s", str(e))
 
     def handle_svg_xml(
         self, url, data
     ):  # pragma: no cover,pylint:disable=unused-argument
         try:
             soup = bs4.BeautifulSoup(data, "xml")
-        except Exception:  # pragma: no cover  # noqa: BLE001
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
+            log.warning("[handle_svg_xml] Error: %s", str(e))
             return
 
         scripts = soup.find_all("script")
@@ -540,14 +538,14 @@ class MIMEHandler(dict):
         headers = {}
         headers["Connection"] = "keep-alive"
 
-        for key in content.keys():
+        for key in content:
             if key.lower() in ("@content.downloadurl",):
                 try:
                     log.DFT.window._navigator.fetch(
                         content[key], headers=headers, redirect_type="JSON"
                     )
-                except Exception:  # noqa: BLE001
-                    pass
+                except Exception as e:  # noqa: BLE001
+                    log.warning("[handle_json] Error: %s", str(e))
 
         return True
 

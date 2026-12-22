@@ -172,26 +172,28 @@ class Element(Node, ElementCSSInlineStyle):
 
         return_as_url = False
 
-        if log.ThugOpts.Personality.isIE():
-            if log.ThugOpts.Personality.browserMajorVersion < 8:
-                # flags parameter is only supported in Internet Explorer earlier
-                # than version 8.
-                #
-                # A value of 0 means that the search is case-insensitive and the
-                # returned value does not need to be converted. Other values can
-                # be any combination of the following integer constants with the
-                # bitwise OR operator:
-                #
-                # 1   Case-sensitive search
-                # 2   Returns the value as a string
-                # 4   Returns the value as an URL
-                if not flags & 1:
-                    name = name.lower()
+        if (
+            log.ThugOpts.Personality.isIE()
+            and log.ThugOpts.Personality.browserMajorVersion < 8
+        ):
+            # flags parameter is only supported in Internet Explorer earlier
+            # than version 8.
+            #
+            # A value of 0 means that the search is case-insensitive and the
+            # returned value does not need to be converted. Other values can
+            # be any combination of the following integer constants with the
+            # bitwise OR operator:
+            #
+            # 1   Case-sensitive search
+            # 2   Returns the value as a string
+            # 4   Returns the value as an URL
+            if not flags & 1:
+                name = name.lower()
 
-                if flags & 4:
-                    return_as_url = True
+            if flags & 4:
+                return_as_url = True
 
-        value = self.tag.attrs[name] if name in self.tag.attrs else None
+        value = self.tag.attrs.get(name, None)
 
         if isinstance(value, list):
             value = " ".join(value)

@@ -67,7 +67,7 @@ class HoneyAgent:
         md5 = sample["md5"]
         log_dir = os.path.join(basedir, "analysis", "honeyagent", "dropped")
 
-        for filename in files.keys():
+        for filename in files:
             log.warning(
                 "[HoneyAgent][%s] Dropped sample %s", md5, os.path.basename(filename)
             )
@@ -84,7 +84,7 @@ class HoneyAgent:
 
         md5 = sample["md5"]
 
-        for key in yara.keys():
+        for key in yara:
             for v in yara[key]:
                 log.warning(
                     "[HoneyAgent][%s] Yara %s rule %s match", md5, key, v["rule"]
@@ -97,7 +97,7 @@ class HoneyAgent:
         with open(sample, "wb") as fd:
             fd.write(data)
 
-        files = {"file": (md5, open(sample, "rb"))}  # pylint: disable=consider-using-with
+        files = {"file": (md5, open(sample, "rb"))}  # pylint: disable=consider-using-with  # noqa: SIM115
         response = requests.post(
             self.opts["scanurl"], files=files, params=params, timeout=10
         )

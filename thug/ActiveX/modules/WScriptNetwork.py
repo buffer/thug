@@ -1,3 +1,5 @@
+# ruff: noqa: RUF017
+
 import logging
 import random
 import string

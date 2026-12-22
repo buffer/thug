@@ -74,9 +74,9 @@ class Thug(ThugAPI):
             self.list_ua()
 
         p = (
-            getattr(self, "run_local")
+            getattr(self, "run_local", None)
             if self.args.local or self.args.local_nofetch
-            else getattr(self, "run_remote")
+            else getattr(self, "run_remote", None)
         )
 
         self.set_raise_for_proxy(False)

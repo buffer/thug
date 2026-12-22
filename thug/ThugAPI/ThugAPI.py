@@ -460,10 +460,12 @@ class ThugAPI:
         if log.Trace:  # pragma: no cover
             sys.settrace(log.Trace)
 
-        with log.JSEngine.JSLocker:
-            with Watchdog(log.ThugOpts.timeout, callback=self.watchdog_cb):
-                dft = DFT(window)
-                dft.run()
+        with (
+            log.JSEngine.JSLocker,
+            Watchdog(log.ThugOpts.timeout, callback=self.watchdog_cb),
+        ):
+            dft = DFT(window)
+            dft.run()
 
     def run_local(self, url):
         from bs4.element import CData, NavigableString, Script
