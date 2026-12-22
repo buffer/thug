@@ -17,7 +17,7 @@ log = logging.getLogger("Thug")
 log.configuration_path = configuration_path
 log.personalities_path = thug.__personalities_path__ if configuration_path else None
 
-log.PyHooks = dict()
+log.PyHooks = {}
 log.ThugOpts = ThugOpts()
 log.HTTPSession = HTTPSession()
 log.URLClassifier = URLClassifier()

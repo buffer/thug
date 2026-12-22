@@ -21,7 +21,7 @@ log.configuration_path = configuration_path
 log.ThugLogging = ThugLogging()
 log.ThugVulnModules = ThugVulnModules()
 log.Encoding = Encoding()
-log.PyHooks = dict()
+log.PyHooks = {}
 
 json = JSON()
 

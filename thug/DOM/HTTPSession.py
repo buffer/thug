@@ -82,7 +82,7 @@ class HTTPSession:
 
     def __init_download_prevention(self):
         if not log.ThugOpts.download_prevent:
-            self.download_prevented_mimetypes = tuple()
+            self.download_prevented_mimetypes = ()
             return
 
         mimetypes = ["audio/", "video/"]

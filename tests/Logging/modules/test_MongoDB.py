@@ -23,7 +23,7 @@ log.ThugLogging = ThugLogging()
 log.ThugVulnModules = ThugVulnModules()
 log.Encoding = Encoding()
 log.HTTPSession = HTTPSession()
-log.PyHooks = dict()
+log.PyHooks = {}
 
 
 IN_GITHUB_ACTIONS = os.getenv("GITHUB_ACTIONS") == "true" and os.getenv(

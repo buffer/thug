@@ -24,7 +24,7 @@ log.HTTPSession = HTTPSession()
 log.MIMEHandler = MIMEHandler()
 log.ThugVulnModules = ThugVulnModules()
 log.SchemeHandler = SchemeHandler()
-log.PyHooks = dict()
+log.PyHooks = {}
 log.ThugLogging = ThugLogging()
 log.Magic = Magic()
 

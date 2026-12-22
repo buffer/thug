@@ -13,7 +13,7 @@ log = logging.getLogger("Thug")
 log.personalities_path = thug.__personalities_path__ if configuration_path else None
 
 log.ThugOpts = ThugOpts()
-log.PyHooks = dict()
+log.PyHooks = {}
 
 log.configuration_path = configuration_path
 log.ThugLogging = ThugLogging()

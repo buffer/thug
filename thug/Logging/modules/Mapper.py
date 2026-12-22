@@ -56,14 +56,14 @@ class DictDiffer:
         return self.set_past - self.intersect
 
     def changed(self):
-        return set(
+        return {
             o for o in self.intersect if self.past_dict[o] != self.current_dict[o]
-        )
+        }
 
     def unchanged(self):
-        return set(
+        return {
             o for o in self.intersect if self.past_dict[o] == self.current_dict[o]
-        )
+        }
 
     def anychange(self):
         return self.added() or self.removed() or self.changed()

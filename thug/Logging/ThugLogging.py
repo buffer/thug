@@ -124,7 +124,7 @@ class ThugLogging(BaseLogging, SampleLogging):
                 self.modules[name.strip()] = module()
 
         for m in self.modules.values():
-            for fmt in getattr(m, "formats", tuple()):
+            for fmt in getattr(m, "formats", ()):
                 self.formats.add(fmt)  # pragma: no cover
 
     def resolve_method(self, name):
