@@ -39,7 +39,7 @@ class TestPyHooks:
         thug.register_pyhook("ThugLogging", "log_classifier", self.log_classifier_hook)
         thug.log_init(url)
 
-        m = getattr(thug, "run_{}".format(type_))
+        m = getattr(thug, f"run_{type_}")
         m(url)
 
         records = [r.message for r in caplog.records]

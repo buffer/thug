@@ -69,7 +69,7 @@ class ThugCtrl:
                 delivery_mode=2,
             ),
         )
-        print(" [x] Sent {!r}".format(message))
+        print(f" [x] Sent {message!r}")
         connection.close()
 
     def process(self, url):
@@ -122,7 +122,7 @@ class ThugCollect:
 
         channel.queue_declare(queue=self.rqueue, durable=True)
         print(
-            " [*] Waiting for messages on {} {} To exit press CTRL+C".format(self.rhost, self.rqueue)
+            f" [*] Waiting for messages on {self.rhost} {self.rqueue} To exit press CTRL+C"
         )
 
         channel.basic_qos(prefetch_count=1)

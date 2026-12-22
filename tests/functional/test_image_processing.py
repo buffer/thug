@@ -18,7 +18,7 @@ class TestImageProcessing:
         thug.set_json_logging()
         thug.log_init(url)
 
-        m = getattr(thug, "run_{}".format(type_))
+        m = getattr(thug, f"run_{type_}")
         m(url)
 
         records = [r.message for r in caplog.records]

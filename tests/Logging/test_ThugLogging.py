@@ -126,7 +126,7 @@ class TestThugLogging:
 
         log.ThugOpts.cert_logging = True
         thug_logging.log_certificate("url", self.cert)
-        assert "{}".format(self.cert) in caplog.text
+        assert f"{self.cert}" in caplog.text
 
         log.ThugOpts.verbose = False
 
