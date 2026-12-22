@@ -115,7 +115,7 @@ class JSON:
         @data  data to encode properly
         """
         if not data:
-            return str()
+            return ""
 
         try:
             if isinstance(data, str):
@@ -127,7 +127,7 @@ class JSON:
 
             return enc_data.replace("\n", "").strip() if drop_spaces else enc_data
         except UnicodeDecodeError:  # pragma: no cover
-            return str()
+            return ""
 
     def set_url(self, url):
         if not self.json_enabled:

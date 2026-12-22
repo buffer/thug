@@ -77,25 +77,25 @@ class AWIS:
 
         for trafficdata in urlinfo.findAll("TrafficData"):
             rank = trafficdata.find("Rank")
-            result["SiteRank"] = rank.text if rank else str()
+            result["SiteRank"] = rank.text if rank else ""
             log.warning("[AWIS][Host: %s] SiteRank: %s", hostname, result["SiteRank"])
 
         for contentdata in urlinfo.findAll("ContentData"):
             links = contentdata.find("LinksInCount")
-            result["LinksInCount"] = links.text if links else str()
+            result["LinksInCount"] = links.text if links else ""
             log.warning(
                 "[AWIS][Host: %s] LinksInCount: %s", hostname, result["LinksInCount"]
             )
 
             for sitedata in contentdata.findAll("SiteData"):
                 title = sitedata.find("Title")
-                result["SiteTitle"] = title.text if title else str()
+                result["SiteTitle"] = title.text if title else ""
                 log.warning(
                     "[AWIS][Host: %s] SiteTitle: %s", hostname, result["SiteTitle"]
                 )
 
                 description = sitedata.find("Description")
-                result["SiteDescription"] = description.text if description else str()
+                result["SiteDescription"] = description.text if description else ""
                 log.warning(
                     "[AWIS][Host: %s] SiteDescription: %s",
                     hostname,
@@ -103,13 +103,13 @@ class AWIS:
                 )
 
                 onlinesince = sitedata.find("OnlineSince")
-                result["OnlineSince"] = onlinesince.text if onlinesince else str()
+                result["OnlineSince"] = onlinesince.text if onlinesince else ""
                 log.warning(
                     "[AWIS][Host: %s] OnlineSince: %s", hostname, result["OnlineSince"]
                 )
 
             for adultcontent in contentdata.findAll("AdultContent"):
-                result["AdultContent"] = adultcontent.text if adultcontent else str()
+                result["AdultContent"] = adultcontent.text if adultcontent else ""
                 log.warning(
                     "[AWIS][Host: %s] AdultContent: %s",
                     hostname,

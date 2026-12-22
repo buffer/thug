@@ -96,7 +96,7 @@ class TextStream:
         sstring = _str_string.split("\n")
 
         if len(self.stream) == self._Line - 1:
-            self.stream.append(str())
+            self.stream.append("")
 
         self.stream[self._Line - 1] += sstring[0]
         self._Column += len(sstring[0])
@@ -107,7 +107,7 @@ class TextStream:
 
         for i in range(1, lines_no):
             self._Line += 1
-            self.stream.append(str())
+            self.stream.append("")
             self.stream[self._Line - 1] = sstring[i]
             self._Column += len(sstring[i])
 

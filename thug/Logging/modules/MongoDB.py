@@ -445,7 +445,7 @@ class MongoDB:
         @data  data to encode properly
         """
         if not data:
-            return str()
+            return ""
 
         try:
             if isinstance(data, str):
@@ -457,7 +457,7 @@ class MongoDB:
 
             return enc_data.replace("\n", "").strip() if drop_spaces else enc_data
         except UnicodeDecodeError:  # pragma: no cover
-            return str()
+            return ""
 
     def add_code_snippet(
         self, snippet, language, relationship, tag, method="Dynamic Analysis"

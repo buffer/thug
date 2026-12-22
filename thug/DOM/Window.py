@@ -1076,7 +1076,7 @@ class Window(JSClass):
 
     def unescape(self, s):
         i = 0
-        sc = str()
+        sc = ""
 
         if len(s) > 16:
             log.ThugLogging.shellcodes.add(s)

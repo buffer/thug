@@ -6,7 +6,7 @@ log = logging.getLogger("Thug")
 
 def getSize(self):
     fobject = getattr(self, "fobject", None)
-    content = self.fobject.getvalue() if fobject else str()
+    content = self.fobject.getvalue() if fobject else ""
     return len(content)
 
 
@@ -19,7 +19,7 @@ def Read(self, length=-1):
     log.ThugLogging.add_behavior_warn("[Adodb.Stream ActiveX] Read")
 
     fobject = getattr(self, "fobject", None)
-    content = self.fobject.getvalue() if fobject else str()
+    content = self.fobject.getvalue() if fobject else ""
 
     if length > 0:
         length = min(length, len(content))
