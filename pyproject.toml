@@ -180,3 +180,6 @@ omit = [
 
 [tool.ruff]
 exclude = ["docs"]
+
+[tool.ruff.lint]
+ignore = ["N999"]
