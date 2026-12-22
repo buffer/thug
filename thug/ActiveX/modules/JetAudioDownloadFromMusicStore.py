@@ -25,5 +25,5 @@ def DownloadFromMusicStore(
 
     try:
         self._window._navigator.fetch(url, redirect_type="JetAudio exploit")
-    except Exception:  # pylint:disable=broad-except
+    except Exception:  # noqa: BLE001
         log.ThugLogging.add_behavior_warn("[JetAudio ActiveX] Fetch failed")

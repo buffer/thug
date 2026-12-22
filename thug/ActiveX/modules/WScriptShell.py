@@ -53,7 +53,7 @@ def _doRun(self, p, stage):
     try:
         pefile.PE(data=p, fast_load=True)
         return
-    except Exception:  # pylint:disable=broad-except
+    except Exception:  # noqa: BLE001
         pass
 
     if not isinstance(p, str):
@@ -101,7 +101,7 @@ def _doRun(self, p, stage):
 
         try:
             response = self._window._navigator.fetch(url, redirect_type="doRun")
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             continue
 
         if response is None or not response.ok:

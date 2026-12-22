@@ -78,7 +78,7 @@ class HTMLInspector:
         if modified:
             try:
                 snippet = str(soup)
-            except Exception:  # pragma: no cover,pylint:disable=broad-except
+            except Exception:  # pragma: no cover  # noqa: BLE001
                 return
 
             log.ThugLogging.add_behavior_warn(

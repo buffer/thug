@@ -88,7 +88,7 @@ class Document(Node, DocumentEvent, DocumentView):
 
         try:
             s = self.doc.select(selectors)
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             return NodeList(self.doc, [])
 
         return NodeList(self.doc, s)
@@ -96,7 +96,7 @@ class Document(Node, DocumentEvent, DocumentView):
     def _querySelector(self, selectors):
         try:
             s = self.doc.select(selectors)
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             return None
 
         return (

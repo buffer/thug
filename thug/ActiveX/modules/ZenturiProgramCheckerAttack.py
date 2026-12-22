@@ -26,7 +26,7 @@ def DownloadFile(self, *arg):
         self._window._navigator.fetch(
             arg[0], redirect_type="ZenturiProgramChecker Exploit"
         )
-    except Exception:  # pylint:disable=broad-except
+    except Exception:  # noqa: BLE001
         log.ThugLogging.add_behavior_warn(
             "[ZenturiProgramChecker ActiveX] Fetch failed"
         )

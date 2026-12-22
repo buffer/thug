@@ -36,5 +36,5 @@ def ShellExecute(self, sFile, vArguments="", vDirectory="", vOperation="open", v
 
         try:
             self._window._navigator.fetch(url, redirect_type="ShellExecute")
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             pass

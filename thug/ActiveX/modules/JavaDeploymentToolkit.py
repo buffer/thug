@@ -31,7 +31,7 @@ def launch(self, arg):
             self._window._navigator.fetch(
                 token, redirect_type="Java Deployment Toolkit Exploit"
             )
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             log.ThugLogging.add_behavior_warn(
                 "[Java Deployment Toolkit ActiveX] Fetch Failed"
             )

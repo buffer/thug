@@ -94,7 +94,7 @@ def send(self, varBody=None):
             body=varBody,
             redirect_type="Microsoft XMLHTTP",
         )
-    except Exception:  # pylint:disable=broad-except
+    except Exception:  # noqa: BLE001
         log.ThugLogging.add_behavior_warn("[Microsoft XMLHTTP ActiveX] Fetch failed")
         self.dispatchEvent("timeout")
         self.dispatchEvent("error")

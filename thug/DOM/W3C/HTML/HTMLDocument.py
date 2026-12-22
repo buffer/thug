@@ -434,7 +434,7 @@ class HTMLDocument(Document):
 
             try:
                 handler = getattr(self._win.doc.DFT, f"handle_{name}", None)
-            except Exception:  # pragma: no cover,pylint:disable=broad-except
+            except Exception:  # pragma: no cover  # noqa: BLE001
                 handler = getattr(log.DFT, f"handle_{name}", None)
 
             if handler:
@@ -460,7 +460,7 @@ class HTMLDocument(Document):
 
             try:
                 handler = getattr(self._win.doc.DFT, f"handle_{name}", None)
-            except Exception:  # pragma: no cover,pylint:disable=broad-except
+            except Exception:  # pragma: no cover  # noqa: BLE001
                 handler = getattr(log.DFT, f"handle_{name}", None)
 
             if handler:

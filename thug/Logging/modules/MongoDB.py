@@ -71,7 +71,7 @@ class MongoDB:
 
         try:
             connection = client(self.opts["host"])
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             log.warning("[MongoDB] MongoDB instance not available")
             self.enabled = False
             return

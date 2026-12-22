@@ -54,7 +54,7 @@ class HTTPSession:
 
         try:
             self.__check_proxy_alive(url.hostname, url.port)
-        except Exception as e:  # pylint:disable=broad-except
+        except Exception as e:  # noqa: BLE001
             log.critical("[CRITICAL] Proxy not available. Aborting the analysis!")
 
             if log.ThugOpts.raise_for_proxy:
@@ -266,7 +266,7 @@ class HTTPSession:
             )
             log.ThugLogging.ssl_certs[(_url.netloc, port)] = certificate
             log.ThugLogging.log_certificate(url, certificate)
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.warning("[SSL ERROR] %s", str(e))
 
     def fetch(
@@ -295,7 +295,7 @@ class HTTPSession:
 
         try:
             async_prefetcher = getattr(log.DFT, "async_prefetcher", None)
-        except Exception:  # pylint: disable=broad-except
+        except Exception:  # noqa: BLE001
             async_prefetcher = None
 
         if async_prefetcher:

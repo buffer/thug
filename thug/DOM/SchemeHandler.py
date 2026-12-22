@@ -37,5 +37,5 @@ class SchemeHandler:
 
         try:
             log.URLClassifier.classify(url)
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             pass

@@ -206,7 +206,7 @@ class JSON:
 
         try:
             content = self.fix(data.get("content", "NOT AVAILABLE"))
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.info("[ERROR][get_content] %s", str(e))
 
         return content

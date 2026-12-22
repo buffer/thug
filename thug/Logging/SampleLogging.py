@@ -58,7 +58,7 @@ class SampleLogging:
 
         try:
             pefile.PE(data=data, fast_load=True)
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             return False
 
         return True
@@ -67,7 +67,7 @@ class SampleLogging:
     def get_imphash(data):
         try:
             pe = pefile.PE(data=data)
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             return None
 
         return pe.get_imphash()
@@ -101,7 +101,7 @@ class SampleLogging:
         try:
             with zipfile.ZipFile(jar) as z:
                 result = any(t.endswith(".class") for t in z.namelist())
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             pass
 
         os.remove(jar)

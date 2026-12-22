@@ -483,7 +483,7 @@ class ThugLogging(BaseLogging, SampleLogging):
         try:
             with open(fname, "wb") as fd:
                 fd.write(content)
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.warning(str(e))
 
         return fname

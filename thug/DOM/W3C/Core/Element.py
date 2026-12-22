@@ -96,7 +96,7 @@ class Element(Node, ElementCSSInlineStyle):
 
         try:
             s = self.tag.select(selectors)
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             return NodeList(self.doc, [])
 
         return NodeList(self.doc, s)
@@ -104,7 +104,7 @@ class Element(Node, ElementCSSInlineStyle):
     def _querySelector(self, selectors):
         try:
             s = self.tag.select(selectors)
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             return None
 
         return (
@@ -249,7 +249,7 @@ class Element(Node, ElementCSSInlineStyle):
                 response = self.doc.window._navigator.fetch(
                     value, redirect_type="element workaround"
                 )
-            except Exception:  # pylint:disable=broad-except
+            except Exception:  # noqa: BLE001
                 return
 
             if response is None or not response.ok:

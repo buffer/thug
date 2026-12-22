@@ -313,7 +313,7 @@ class Mapper:
         try:
             self.graph.layout(prog="dot")
             self.graph.draw(self.svgfile, format="svg")
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             pass
 
     def activate(self, conto):

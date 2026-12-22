@@ -70,7 +70,7 @@ class Shellcode:
                 )
 
             log.ThugLogging.shellcode_urls.add(url)
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             log.ThugLogging.add_behavior_warn(
                 "[URLDownloadToFile] Fetch failed", snippet=self.snippet
             )
@@ -110,7 +110,7 @@ class Shellcode:
             self.window._navigator.fetch(
                 url, redirect_type="WinExec", snippet=self.snippet
             )
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             log.ThugLogging.add_behavior_warn(
                 "[WinExec] Fetch failed", snippet=self.snippet
             )
@@ -261,7 +261,7 @@ class Shellcode:
 
         try:
             sc = self.build_shellcode(shellcode)
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.info("Shellcode building error (%s)", str(e))
             return
 
