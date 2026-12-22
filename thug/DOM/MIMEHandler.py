@@ -396,9 +396,7 @@ class MIMEHandler(dict):
                     try:
                         with window.context as ctxt:
                             ctxt.eval(data)
-                    except (
-                        Exception
-                    ) as e:  # pragma: no cover  # noqa: BLE001
+                    except Exception as e:  # pragma: no cover  # noqa: BLE001
                         log.warning("[MIMEHANDLER (ZIP)][ERROR] %s", str(e))
 
                 sample = log.ThugLogging.log_file(data, url, sampletype="JS")

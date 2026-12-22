@@ -37,7 +37,7 @@ class TestFeatures:
         for r in caplog.records:
             try:
                 features = json.dumps(r)
-            except Exception:
+            except Exception:  # noqa: BLE001
                 continue
 
             if not isinstance(features, dict):

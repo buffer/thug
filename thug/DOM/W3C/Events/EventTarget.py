@@ -167,7 +167,7 @@ class EventTarget:
         return capture_listeners, bubbling_listeners
 
     def _do_dispatch(self, c, evtObject):
-        eventType, listener, capture = c  # pylint:disable=unused-variable
+        _eventType, listener, _capture = c  # pylint:disable=unused-variable
 
         self.doc.window.event = evtObject
 
@@ -184,7 +184,7 @@ class EventTarget:
         try:
             self._do_dispatch(c, evtObject)
         except Exception as e:  # noqa: BLE001
-            eventType, listener, capture = c  # pylint:disable=unused-variable
+            eventType, _listener, _capture = c  # pylint:disable=unused-variable
             log.warning(
                 "[WARNING] Error while dispatching %s event (%s)", eventType, str(e)
             )
@@ -201,7 +201,7 @@ class EventTarget:
         if evtObject._stoppedPropagation:  # pragma: no cover
             return
 
-        capture_listeners, bubbling_listeners = self._get_listeners(tag.parent, evtType)  # pylint:disable=unused-variable
+        capture_listeners, _bubbling_listeners = self._get_listeners(tag.parent, evtType)  # pylint:disable=unused-variable
         for c in capture_listeners:
             evtObject.currentTarget = tag.parent._node
             self.do_dispatch(c, evtObject)
@@ -217,7 +217,7 @@ class EventTarget:
             if evtObject._stoppedPropagation:  # pragma: no cover
                 continue
 
-            capture_listeners, bubbling_listeners = self._get_listeners(node, evtType)  # pylint:disable=unused-variable
+            _capture_listeners, bubbling_listeners = self._get_listeners(node, evtType)  # pylint:disable=unused-variable
             for c in bubbling_listeners:
                 evtObject.currentTarget = node._node
                 self.do_dispatch(c, evtObject)

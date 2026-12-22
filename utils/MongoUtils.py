@@ -48,7 +48,7 @@ class MongoUtils:
 
         try:
             connection = client(host, int(port))
-        except Exception:
+        except Exception:  # noqa: BLE001
             print("[MongoUtils] MongoDB instance not available")
             sys.exit(0)
 

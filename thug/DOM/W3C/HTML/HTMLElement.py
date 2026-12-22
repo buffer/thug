@@ -21,7 +21,6 @@ class HTMLElement(Element):
     id = attr_property("id")
     lang = attr_property("lang")
     title = attr_property("title")
-    lang = attr_property("lang")
 
     def __init__(self, doc, tag):
         Element.__init__(self, doc, tag)

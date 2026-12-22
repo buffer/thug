@@ -207,7 +207,7 @@ class Shellcode:
     ):  # pragma: no cover,pylint:disable=unused-argument
         rv = func(params)
 
-        pCaller, szURL, szFileName, dwReserved, lpfnCB = params  # pylint:disable=unused-variable
+        _pCaller, szURL, _szFileName, _dwReserved, _lpfnCB = params  # pylint:disable=unused-variable
         self.retrieve_URLDownloadToFile(szURL)
 
         return rv
@@ -217,7 +217,7 @@ class Shellcode:
     ):  # pragma: no cover,pylint:disable=unused-argument
         rv = func(params)
 
-        lpCmdLine, uCmdShow = params  # pylint:disable=unused-variable
+        lpCmdLine, _uCmdShow = params  # pylint:disable=unused-variable
 
         uncs = [
             p.strip('"').strip("'") for p in lpCmdLine.split() if p.startswith("\\\\")
