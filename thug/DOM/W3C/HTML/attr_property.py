@@ -1,5 +1,6 @@
 # attr_property.py
 
+
 def attr_property(name, attrtype=str, readonly=False, default=None):
     def getter(self):
         return attrtype(self.tag[name]) if self.tag.has_attr(name) else default

@@ -160,9 +160,7 @@ class HTMLDocument(Document):
     def anchors(self):
         from .HTMLCollection import HTMLCollection
 
-        nodes = [
-            f for f in self.doc.find_all("a") if f.attrs.get("name")
-        ]
+        nodes = [f for f in self.doc.find_all("a") if f.attrs.get("name")]
         return HTMLCollection(self.doc, nodes)
 
     @property
@@ -195,11 +193,7 @@ class HTMLDocument(Document):
     def links(self):
         from .HTMLCollection import HTMLCollection
 
-        nodes = [
-            f
-            for f in self.doc.find_all(["a", "area"])
-            if f.attrs.get("href")
-        ]
+        nodes = [f for f in self.doc.find_all(["a", "area"]) if f.attrs.get("href")]
         return HTMLCollection(self.doc, nodes)
 
     @property

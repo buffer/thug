@@ -1,5 +1,6 @@
 # ElementCSSInlineStyle.py
 
+
 class ElementCSSInlineStyle:
     def __init__(self, doc, tag):
         self.doc = doc
