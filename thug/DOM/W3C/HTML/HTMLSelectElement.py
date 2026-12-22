@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLSelectElement.py
 
 from thug.DOM.W3C.Core.DOMException import DOMException
 

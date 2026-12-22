@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# thugd.py
 """
 Thug daemon
 

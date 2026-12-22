@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# Text.py
 
 from .CharacterData import CharacterData
 

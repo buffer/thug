@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLScriptElement.py
 
 import logging
 

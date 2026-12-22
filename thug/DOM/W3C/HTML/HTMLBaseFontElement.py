@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLBaseFontElement.py
 
 from .HTMLElement import HTMLElement
 from .attr_property import attr_property

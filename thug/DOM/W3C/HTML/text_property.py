@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# text_property.py
 
 import logging
 

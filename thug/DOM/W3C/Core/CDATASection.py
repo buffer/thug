@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# CDATASection.py
 
 from .Text import Text
 

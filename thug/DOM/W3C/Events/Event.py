@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# Event.py
 
 import logging
 

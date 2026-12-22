@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLTableRowElement.py
 
 import logging
 from thug.DOM.W3C.Core.DOMException import DOMException

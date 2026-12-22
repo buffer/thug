@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# CharacterData.py
 
 from .Node import Node
 from .DOMException import DOMException

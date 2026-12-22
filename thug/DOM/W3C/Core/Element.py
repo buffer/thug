@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# Element.py
 
 import logging
 import random

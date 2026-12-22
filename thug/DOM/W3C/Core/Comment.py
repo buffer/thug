@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# Comment.py
 
 from .CharacterData import CharacterData
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLOptionsCollection.py
 
 from .HTMLCollection import HTMLCollection
 

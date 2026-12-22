@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# TimeRanges.py
 
 from thug.DOM.JSClass import JSClass
 from thug.DOM.W3C.Core.DOMException import DOMException

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# TAnimateColor.py
 
 import string
 import logging

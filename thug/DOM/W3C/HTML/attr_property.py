@@ -1,5 +1,4 @@
-#!/usr/bin/env python
-
+# attr_property.py
 
 def attr_property(name, attrtype=str, readonly=False, default=None):
     def getter(self):

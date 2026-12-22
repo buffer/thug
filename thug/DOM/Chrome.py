@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # Chrome.py
 #
 # This program is free software; you can redistribute it and/or modify

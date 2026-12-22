@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLVideoElement.py
 
 import logging
 

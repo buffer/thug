@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# Notation.py
 
 from .Node import Node
 

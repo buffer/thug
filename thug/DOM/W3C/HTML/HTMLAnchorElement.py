@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLAnchorElement.py
 
 import logging
 import time

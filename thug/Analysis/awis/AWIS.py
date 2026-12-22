@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# AWIS.py
 
 import os
 import logging

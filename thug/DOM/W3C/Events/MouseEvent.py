@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# MouseEvent.py
 
 from .UIEvent import UIEvent
 

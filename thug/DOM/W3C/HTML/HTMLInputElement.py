@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLInputElement.py
 
 import sys
 

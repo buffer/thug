@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLMetaElement.py
 
 import logging
 

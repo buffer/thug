@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# MessageEvent.py
 
 from .Event import Event
 

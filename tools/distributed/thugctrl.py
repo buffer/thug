@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# thugctrl.py
 """Thug Control
 
 Send commands to Thug

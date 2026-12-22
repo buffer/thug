@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# DOMTokenList.py
 
 import logging
 

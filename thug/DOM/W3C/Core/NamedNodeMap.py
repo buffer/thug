@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# NamedNodeMap.py
 
 from thug.DOM.JSClass import JSClass
 

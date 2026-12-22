@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLMenuElement.py
 
 from .HTMLElement import HTMLElement
 from .attr_property import attr_property

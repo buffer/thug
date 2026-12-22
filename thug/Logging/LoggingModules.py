@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # LoggingModules.py
 #
 # This program is free software; you can redistribute it and/or modify

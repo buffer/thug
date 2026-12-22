@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# NodeList.py
 
 import logging
 

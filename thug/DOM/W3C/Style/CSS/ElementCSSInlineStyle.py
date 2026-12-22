@@ -1,5 +1,4 @@
-#!/usr/bin/env python
-
+# ElementCSSInlineStyle.py
 
 class ElementCSSInlineStyle:
     def __init__(self, doc, tag):

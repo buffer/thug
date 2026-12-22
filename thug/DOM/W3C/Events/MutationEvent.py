@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# MutationEvent.py
 
 from .Event import Event
 

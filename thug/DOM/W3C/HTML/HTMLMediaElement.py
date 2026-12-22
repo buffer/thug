@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLMediaElement.py
 
 import logging
 

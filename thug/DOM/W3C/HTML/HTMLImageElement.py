@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLImageElement.py
 
 import logging
 

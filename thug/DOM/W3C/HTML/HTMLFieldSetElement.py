@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLFieldSetElement.py
 
 from .HTMLElement import HTMLElement
 from .bool_property import bool_property

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# DocumentType.py
 
 import logging
 import re

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# JScriptEncode.py
 
 # This code is derived from the awesome VBE Decoder authored by Didier Stevens
 # and available at https://github.com/DidierStevens/DidierStevensSuite

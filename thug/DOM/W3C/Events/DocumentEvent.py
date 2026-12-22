@@ -1,4 +1,5 @@
-#!/usr/bin/env python
+# DocumentEvent.py
+
 from thug.DOM.W3C.Core.DOMException import DOMException
 
 from .HTMLEvent import HTMLEvent

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLFrameElement.py
 
 import logging
 from .HTMLElement import HTMLElement

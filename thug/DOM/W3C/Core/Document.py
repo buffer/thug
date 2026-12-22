@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# Document.py
 
 import copy
 import logging

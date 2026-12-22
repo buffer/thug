@@ -1,5 +1,4 @@
-#!/usr/bin/env python
-
+# DocumentView.py
 
 # Introduced in DOM Level 2
 class DocumentView:

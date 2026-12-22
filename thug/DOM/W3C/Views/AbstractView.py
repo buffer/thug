@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# AbstractView.py
 
 import logging
 

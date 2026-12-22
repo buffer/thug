@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLTableSectionElement.py
 
 import logging
 import bs4
