@@ -27,7 +27,7 @@ from .Plugins.ThugPlugins import (
 from .ThugAPI import ThugAPI
 
 log = logging.getLogger("Thug")
-log.setLevel(logging.WARN)
+log.setLevel(logging.WARNING)
 
 
 class Thug(ThugAPI):

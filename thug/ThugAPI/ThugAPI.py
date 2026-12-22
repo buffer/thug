@@ -53,7 +53,7 @@ from .ThugVulnModules import ThugVulnModules
 from .Watchdog import Watchdog
 
 log = logging.getLogger("Thug")
-log.setLevel(logging.WARN)
+log.setLevel(logging.WARNING)
 
 
 @implementer(IThugAPI)
