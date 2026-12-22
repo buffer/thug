@@ -1523,7 +1523,7 @@ class DFT:
         handler = None
 
         try:
-            handler = getattr(self, f"handle_{str(name.lower())}", None)
+            handler = getattr(self, f"handle_{name.lower()!s}", None)
         except Exception as e:  # pragma: no cover,pylint:disable=broad-except
             log.warning("[ERROR][do_handle] %s", str(e))
 

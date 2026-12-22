@@ -68,7 +68,7 @@ def open(self, bstrMethod, bstrUrl, varAsync=True, varUser=None, varPassword=Non
 def send(self, varBody=None):
     msg = "send"
     if varBody:
-        msg = f"{msg}('{str(varBody)}')"
+        msg = f"{msg}('{varBody!s}')"
 
     log.ThugLogging.add_behavior_warn(f"[Microsoft XMLHTTP ActiveX] {msg}")
     log.ThugLogging.add_behavior_warn(
