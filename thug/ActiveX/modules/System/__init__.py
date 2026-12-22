@@ -1,3 +1,3 @@
-__all__ = ["Collections", "IO", "Runtime", "Security", "Text"]
+__all__ = ["IO", "Collections", "Runtime", "Security", "Text"]
 
 from . import IO, Collections, Runtime, Security, Text
