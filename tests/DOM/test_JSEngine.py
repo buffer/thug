@@ -7,7 +7,7 @@ log = logging.getLogger("Thug")
 log.configuration_path = thug.__configuration_path__
 
 
-class TestJSEngine(object):
+class TestJSEngine:
     def test_jsobject(self):
         engine = JSEngine()
         assert engine.isJSObject(None) is False

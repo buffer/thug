@@ -7,7 +7,7 @@ from thug.ThugAPI.ThugAPI import ThugAPI
 log = logging.getLogger("Thug")
 
 
-class TestFeatures(object):
+class TestFeatures:
     cwd_path = os.path.dirname(os.path.realpath(__file__))
     features_path = os.path.join(cwd_path, os.pardir, "samples/features")
     expected_path = os.path.join(cwd_path, "features.json")

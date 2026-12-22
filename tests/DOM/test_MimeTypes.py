@@ -14,7 +14,7 @@ log.ThugVulnModules = ThugVulnModules()
 log.ThugOpts = ThugOpts()
 
 
-class TestMimeTypes(object):
+class TestMimeTypes:
     def test_items(self):
         mimetypes = MimeTypes()
 

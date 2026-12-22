@@ -1,7 +1,7 @@
 from thug.DOM.MimeType import MimeType
 
 
-class TestMimeType(object):
+class TestMimeType:
     def test_items(self):
         mimetype = MimeType()
 

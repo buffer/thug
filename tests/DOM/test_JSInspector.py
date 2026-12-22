@@ -24,7 +24,7 @@ class WindowDict(dict):
         return self[key]
 
 
-class TestJSInspector(object):
+class TestJSInspector:
     def test_dump_url(self):
         window = WindowDict()
         window.url = last_url

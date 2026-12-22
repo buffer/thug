@@ -27,7 +27,7 @@ except ImportError:
     MONGO_MODULE = False
 
 
-class MongoUtils(object):
+class MongoUtils:
     def __init__(self, host="localhost", port=27017):
         self.__check_mongo_module()
         self.__init_db(host, port)

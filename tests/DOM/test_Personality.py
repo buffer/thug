@@ -16,7 +16,7 @@ log.ThugOpts = ThugOpts()
 log.ThugOpts.useragent = "winxpie60"
 
 
-class TestPersonality(object):
+class TestPersonality:
     def test_personality(self):
         personality = Personality()
 

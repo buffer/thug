@@ -17,7 +17,7 @@ log.PyHooks = dict()
 log.ThugLogging = ThugLogging()
 
 
-class TestSchemeHandler(object):
+class TestSchemeHandler:
     def test_hcp(self):
         handler = SchemeHandler()
 

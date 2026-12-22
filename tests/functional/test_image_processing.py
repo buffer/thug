@@ -5,7 +5,7 @@ from thug.ThugAPI.ThugAPI import ThugAPI
 log = logging.getLogger("Thug")
 
 
-class TestImageProcessing(object):
+class TestImageProcessing:
     def do_perform_test(self, caplog, url, expected, type_="remote"):
         thug = ThugAPI()
 
