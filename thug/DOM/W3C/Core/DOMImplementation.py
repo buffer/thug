@@ -1,7 +1,6 @@
 # DOMImplementation.py
 
 import logging
-
 from typing import ClassVar
 
 import bs4

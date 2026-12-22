@@ -19,8 +19,8 @@ import logging
 import operator
 import re
 import types
-from urllib.parse import unquote, urljoin
 from typing import ClassVar
+from urllib.parse import unquote, urljoin
 
 import bs4
 from bs4.element import CData, NavigableString, Script

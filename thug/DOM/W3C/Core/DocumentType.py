@@ -10,7 +10,7 @@ log = logging.getLogger("Thug")
 
 
 class DocumentType(Node):
-    RE_DOCTYPE = re.compile(r"^(\w+)", re.M + re.S)
+    RE_DOCTYPE = re.compile(r"^(\w+)", re.MULTILINE + re.DOTALL)
 
     def __init__(self, doc, tag):
         Node.__init__(self, doc, tag)

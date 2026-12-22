@@ -23,8 +23,8 @@ import sched
 import time
 import traceback
 import types
-from urllib.parse import unquote
 from typing import ClassVar
+from urllib.parse import unquote
 
 import bs4
 
