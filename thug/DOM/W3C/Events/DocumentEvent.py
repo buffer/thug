@@ -8,7 +8,6 @@ from .MutationEvent import MutationEvent
 from .StorageEvent import StorageEvent
 from .UIEvent import UIEvent
 
-
 EventMap = {
     "HTMLEvent": HTMLEvent,
     "HTMLEvents": HTMLEvent,

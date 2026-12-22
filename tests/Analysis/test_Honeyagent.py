@@ -1,12 +1,12 @@
-import os
 import logging
-from mock import patch
-from mock import Mock
+import os
+
+from mock import Mock, patch
 
 import thug
 from thug.Analysis.honeyagent import HoneyAgent
-from thug.ThugAPI.ThugOpts import ThugOpts
 from thug.Logging.ThugLogging import ThugLogging
+from thug.ThugAPI.ThugOpts import ThugOpts
 
 configuration_path = thug.__configuration_path__
 

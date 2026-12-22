@@ -1,8 +1,8 @@
 # Microsoft XMLDOM
 
-import logging
 import base64
 import binascii
+import logging
 
 log = logging.getLogger("Thug")
 

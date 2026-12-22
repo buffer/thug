@@ -1,7 +1,6 @@
 import logging
 
 import thug
-
 from thug.DOM.JSEngine import JSEngine
 
 log = logging.getLogger("Thug")

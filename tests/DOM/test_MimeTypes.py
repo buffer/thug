@@ -1,10 +1,9 @@
 import logging
 
 import thug
-
-from thug.ThugAPI.ThugVulnModules import ThugVulnModules
-from thug.ThugAPI.ThugOpts import ThugOpts
 from thug.DOM.MimeTypes import MimeTypes
+from thug.ThugAPI.ThugOpts import ThugOpts
+from thug.ThugAPI.ThugVulnModules import ThugVulnModules
 
 log = logging.getLogger("Thug")
 

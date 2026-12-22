@@ -15,9 +15,9 @@
 # MA  02111-1307  USA
 
 import logging
-import sys
 import socket
 import ssl
+import sys
 import urllib.parse
 
 import requests

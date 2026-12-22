@@ -1,8 +1,9 @@
 # HTMLFrameElement.py
 
 import logging
-from .HTMLElement import HTMLElement
+
 from .attr_property import attr_property
+from .HTMLElement import HTMLElement
 
 log = logging.getLogger("Thug")
 

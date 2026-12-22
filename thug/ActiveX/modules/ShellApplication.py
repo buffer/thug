@@ -1,5 +1,5 @@
-import re
 import logging
+import re
 
 log = logging.getLogger("Thug")
 

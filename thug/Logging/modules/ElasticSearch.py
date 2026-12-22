@@ -15,9 +15,9 @@
 # MA  02111-1307  USA
 #
 
-import os
-import logging
 import configparser
+import logging
+import os
 
 try:
     import elasticsearch

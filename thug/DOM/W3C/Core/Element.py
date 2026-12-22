@@ -2,14 +2,13 @@
 
 import logging
 import random
-
 from urllib.parse import urlsplit
 
 from thug.DOM.W3C.Style.CSS.ElementCSSInlineStyle import ElementCSSInlineStyle
 
+from .ClassList import ClassList
 from .DOMException import DOMException
 from .Node import Node
-from .ClassList import ClassList
 
 log = logging.getLogger("Thug")
 

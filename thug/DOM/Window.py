@@ -14,36 +14,31 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import sched
-import time
-import logging
-import traceback
-import numbers
 import collections.abc
 import datetime
+import logging
+import numbers
 import random
+import sched
+import time
+import traceback
 import types
-
 from urllib.parse import unquote
 
 import bs4
 
 from thug.ActiveX.ActiveX import _ActiveXObject
+from thug.DOM.W3C import URL, File, w3c
 from thug.Java.java import java
 
-from thug.DOM.W3C import w3c
-from thug.DOM.W3C import File
-from thug.DOM.W3C import URL
-from .JSClass import JSClass
-from .JSClass import JSClassConstructor
-from .JSClass import JSClassPrototype
-from .JSInspector import JSInspector
-from .Navigator import Navigator
-from .Location import Location
-from .Screen import Screen
-from .History import History
 from .CCInterpreter import CCInterpreter
+from .History import History
+from .JSClass import JSClass, JSClassConstructor, JSClassPrototype
+from .JSInspector import JSInspector
 from .LocalStorage import LocalStorage
+from .Location import Location
+from .Navigator import Navigator
+from .Screen import Screen
 from .SessionStorage import SessionStorage
 from .w3c_bindings import w3c_bindings
 
@@ -845,10 +840,11 @@ class Window(JSClass):
             return
 
     def __init_window_personality_IE(self):
+        from thug.DOM.W3C.DOMParser import DOMParser
+
         from .ClipboardData import ClipboardData
         from .Console import Console
         from .External import External
-        from thug.DOM.W3C.DOMParser import DOMParser
 
         log.ThugOpts.activex_ready = False
 
@@ -892,13 +888,14 @@ class Window(JSClass):
         log.ThugOpts.activex_ready = True
 
     def __init_window_personality_Firefox(self):
+        from thug.DOM.W3C.DOMParser import DOMParser
+
         from .Components import Components
         from .Console import Console
         from .Crypto import Crypto
         from .Map import Map
         from .MozConnection import mozConnection
         from .Sidebar import Sidebar
-        from thug.DOM.W3C.DOMParser import DOMParser
 
         self.document = self._document
         self.DOMParser = DOMParser
@@ -948,10 +945,11 @@ class Window(JSClass):
                 ctxt.eval("delete Array.isArray;")
 
     def __init_window_personality_Chrome(self):
+        from thug.DOM.W3C.DOMParser import DOMParser
+
         from .Chrome import Chrome
         from .Console import Console
         from .External import External
-        from thug.DOM.W3C.DOMParser import DOMParser
 
         self.document = self._document
         self.DOMParser = DOMParser
@@ -983,8 +981,9 @@ class Window(JSClass):
             self.URLSearchParams = URL.URLSearchParams
 
     def __init_window_personality_Safari(self):
-        from .Console import Console
         from thug.DOM.W3C.DOMParser import DOMParser
+
+        from .Console import Console
 
         self.document = self._document
         self.DOMParser = DOMParser

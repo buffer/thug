@@ -3,8 +3,8 @@
 import logging
 import re
 
-from .Node import Node
 from .NamedNodeMap import NamedNodeMap
+from .Node import Node
 
 log = logging.getLogger("Thug")
 

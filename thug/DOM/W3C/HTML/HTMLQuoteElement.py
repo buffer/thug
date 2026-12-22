@@ -1,7 +1,7 @@
 # HTMLQuoteElement.py
 
-from .HTMLElement import HTMLElement
 from .attr_property import attr_property
+from .HTMLElement import HTMLElement
 
 
 class HTMLQuoteElement(HTMLElement):

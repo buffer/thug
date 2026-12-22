@@ -1,16 +1,16 @@
 # coding=utf-8
-import os
 import logging
+import os
 
 import pytest
 
 import thug
-from thug.ThugAPI.ThugOpts import ThugOpts
-from thug.Logging.modules.MongoDB import MongoDB
-from thug.ThugAPI.ThugVulnModules import ThugVulnModules
-from thug.Logging.ThugLogging import ThugLogging
-from thug.Encoding.Encoding import Encoding
 from thug.DOM.HTTPSession import HTTPSession
+from thug.Encoding.Encoding import Encoding
+from thug.Logging.modules.MongoDB import MongoDB
+from thug.Logging.ThugLogging import ThugLogging
+from thug.ThugAPI.ThugOpts import ThugOpts
+from thug.ThugAPI.ThugVulnModules import ThugVulnModules
 
 configuration_path = thug.__configuration_path__
 

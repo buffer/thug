@@ -1,18 +1,16 @@
 # HTMLDocument.py
 
 import logging
-
 from urllib.parse import urlparse
 
 import bs4
-
 from lxml.html import builder as E
 from lxml.html import tostring
 
 from thug.DOM.W3C.Core.Document import Document
+
 from .HTMLBodyElement import HTMLBodyElement
 from .text_property import text_property
-
 
 log = logging.getLogger("Thug")
 

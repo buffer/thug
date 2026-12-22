@@ -2,8 +2,7 @@ import logging
 import random
 import string
 
-from thug.ActiveX.modules import WScriptShell
-from thug.ActiveX.modules import WScriptCollection
+from thug.ActiveX.modules import WScriptCollection, WScriptShell
 
 log = logging.getLogger("Thug")
 

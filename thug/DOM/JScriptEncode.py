@@ -5,7 +5,6 @@
 
 import re
 
-
 DDECODE = {}
 DDECODE[9] = "\x57\x6e\x7b"
 DDECODE[10] = "\x4a\x4c\x41"

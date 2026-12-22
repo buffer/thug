@@ -14,14 +14,15 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import os
 import base64
-import logging
 import hashlib
-import zipfile
+import logging
+import os
 import tempfile
-import pefile
+import zipfile
+
 import magic
+import pefile
 
 log = logging.getLogger("Thug")
 

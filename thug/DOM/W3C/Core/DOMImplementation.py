@@ -1,8 +1,8 @@
 # DOMImplementation.py
 
 import logging
-import bs4
 
+import bs4
 from lxml.html import builder as E
 from lxml.html import tostring
 

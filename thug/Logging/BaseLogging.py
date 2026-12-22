@@ -14,11 +14,11 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import os
+import datetime
 import errno
 import hashlib
 import logging
-import datetime
+import os
 import tempfile
 
 log = logging.getLogger("Thug")

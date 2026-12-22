@@ -17,12 +17,12 @@
 # Author:   Thorsten Sick <thorsten.sick@avira.com> from Avira
 #           (developed for the iTES Project http://ites-project.org)
 
-import os
+import base64
+import datetime
 import io
 import json
-import base64
 import logging
-import datetime
+import os
 
 import thug
 

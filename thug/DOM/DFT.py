@@ -14,26 +14,20 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import types
-import operator
-import re
 import base64
 import logging
-
-from urllib.parse import unquote
-from urllib.parse import urljoin
+import operator
+import re
+import types
+from urllib.parse import unquote, urljoin
 
 import bs4
-
-from bs4.element import NavigableString
-from bs4.element import CData
-from bs4.element import Script
-
+from bs4.element import CData, NavigableString, Script
 from cssutils.parse import CSSParser
 
 from thug.ActiveX.ActiveX import _ActiveXObject
-from thug.DOM.W3C import w3c
 from thug.DOM.AsyncPrefetcher import AsyncPrefetcher
+from thug.DOM.W3C import w3c
 
 log = logging.getLogger("Thug")
 
@@ -138,8 +132,8 @@ class DFT:
 
     def get_evtObject(self, elem, evtType):
         from thug.DOM.W3C.Events.Event import Event
-        from thug.DOM.W3C.Events.MouseEvent import MouseEvent
         from thug.DOM.W3C.Events.HTMLEvent import HTMLEvent
+        from thug.DOM.W3C.Events.MouseEvent import MouseEvent
 
         evtObject = None
 

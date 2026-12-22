@@ -1,8 +1,8 @@
 # HTMLLegendElement.py
 
-from .HTMLElement import HTMLElement
 from .attr_property import attr_property
 from .form_property import form_property
+from .HTMLElement import HTMLElement
 
 
 class HTMLLegendElement(HTMLElement):

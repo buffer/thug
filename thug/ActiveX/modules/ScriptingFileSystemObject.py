@@ -1,14 +1,10 @@
-import os
-import string
-import random
 import logging
+import os
+import random
+import string
 
-from thug.ActiveX.modules import WScriptShell
-from thug.ActiveX.modules import TextStream
-from thug.ActiveX.modules import File
-from thug.ActiveX.modules import Folder
-from thug.OS.Windows import win32_files
-from thug.OS.Windows import win32_folders
+from thug.ActiveX.modules import File, Folder, TextStream, WScriptShell
+from thug.OS.Windows import win32_files, win32_folders
 
 log = logging.getLogger("Thug")
 

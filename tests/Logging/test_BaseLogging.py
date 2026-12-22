@@ -1,7 +1,7 @@
+import configparser
+import logging
 import os
 import shutil
-import logging
-import configparser
 
 import pytest
 

@@ -1,9 +1,9 @@
 # Microsoft XMLHTTP
 
 import logging
+
 # from urllib.parse import urlparse
 # from urllib.parse import urlunparse
-
 from lxml.html import builder as E
 from lxml.html import tostring
 

@@ -2,10 +2,10 @@
 
 import logging
 
-from .HTMLElement import HTMLElement
 from .attr_property import attr_property
 from .bool_property import bool_property
 from .form_property import form_property
+from .HTMLElement import HTMLElement
 
 log = logging.getLogger("Thug")
 

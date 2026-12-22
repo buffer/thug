@@ -1,14 +1,14 @@
-import string
-import time
+import hashlib
+import logging
 import random
 import re
-import logging
-import hashlib
+import string
+import time
+
 import pefile
 
 from thug.ActiveX.modules.WScriptExec import WScriptExec
-from thug.OS.Windows import win32_registry
-from thug.OS.Windows import win32_registry_map
+from thug.OS.Windows import win32_registry, win32_registry_map
 
 log = logging.getLogger("Thug")
 

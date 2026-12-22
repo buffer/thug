@@ -15,17 +15,19 @@
 # MA  02111-1307  USA
 
 
-import os
 import hashlib
 import logging
+import os
 
+from .HTTPSessionException import (
+    AboutBlank,
+    FetchForbidden,
+    InvalidUrl,
+    ThresholdExpired,
+)
 from .JSClass import JSClass
 from .MimeTypes import MimeTypes
 from .Plugins import Plugins
-from .HTTPSessionException import AboutBlank
-from .HTTPSessionException import FetchForbidden
-from .HTTPSessionException import InvalidUrl
-from .HTTPSessionException import ThresholdExpired
 
 log = logging.getLogger("Thug")
 

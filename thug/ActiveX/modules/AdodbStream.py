@@ -1,6 +1,5 @@
-from io import BytesIO
-
 import logging
+from io import BytesIO
 
 log = logging.getLogger("Thug")
 

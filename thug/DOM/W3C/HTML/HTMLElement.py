@@ -1,15 +1,16 @@
 # HTMLElement.py
 
+import io
 import logging
 import random
 
-import io
 import bs4
 
 from thug.DOM.W3C.Core.DOMException import DOMException
 from thug.DOM.W3C.Core.Element import Element
-from .Dataset import Dataset
+
 from .attr_property import attr_property
+from .Dataset import Dataset
 
 log = logging.getLogger("Thug")
 

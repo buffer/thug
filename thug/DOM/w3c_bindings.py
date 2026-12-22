@@ -15,11 +15,8 @@
 # MA  02111-1307  USA
 
 
-from thug.DOM.W3C import Core
-from thug.DOM.W3C import HTML
-from thug.DOM.W3C import Events
+from thug.DOM.W3C import HTML, Core, Events
 from thug.DOM.W3C.Style.CSS.CSSStyleDeclaration import CSSStyleDeclaration
-
 
 w3c_bindings = {
     "Attr": Core.Attr,

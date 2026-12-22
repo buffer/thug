@@ -21,9 +21,8 @@
 #           - pydot support                 (Angelo Dell'Aera <angelo.dellaera@honeynet.org>)
 #           - Replace pydot with pygraphviz (Angelo Dell'Aera <angelo.dellaera@honeynet.org>)
 
-import os
 import json
-
+import os
 from urllib.parse import urlparse
 
 try:

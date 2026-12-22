@@ -16,8 +16,8 @@
 
 import logging
 
-from .JSClass import JSClass
 from .Alexa import Alexa
+from .JSClass import JSClass
 
 log = logging.getLogger("Thug")
 

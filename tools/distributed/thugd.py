@@ -1,4 +1,5 @@
 # thugd.py
+
 """
 Thug daemon
 
@@ -6,18 +7,18 @@ By thorsten.sick@avira.com
 For the iTES project (www.ites-project.org)
 """
 
-import os
-import sys
-import json
-import shutil
 import argparse
-import subprocess
 import configparser
+import json
+import os
+import shutil
+import subprocess
+import sys
 
 import pika
 
 
-class Thugd(object):
+class Thugd:
     """
     A class waiting for jobs, starting thug, returning results
     """

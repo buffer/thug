@@ -15,8 +15,7 @@
 # MA  02111-1307  USA
 
 import logging
-from urllib.parse import urlparse
-from urllib.parse import urlunparse
+from urllib.parse import urlparse, urlunparse
 
 from thug.DOM.W3C import w3c
 

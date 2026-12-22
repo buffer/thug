@@ -4,12 +4,12 @@ import time
 from mock import patch
 
 import thug
-from thug.ThugAPI.ThugOpts import ThugOpts
-from thug.ThugAPI.Watchdog import Watchdog
+from thug.Classifier.SampleClassifier import SampleClassifier
+from thug.Classifier.URLClassifier import URLClassifier
 from thug.DOM.HTTPSession import HTTPSession
 from thug.Logging.ThugLogging import ThugLogging
-from thug.Classifier.URLClassifier import URLClassifier
-from thug.Classifier.SampleClassifier import SampleClassifier
+from thug.ThugAPI.ThugOpts import ThugOpts
+from thug.ThugAPI.Watchdog import Watchdog
 
 configuration_path = thug.__configuration_path__
 

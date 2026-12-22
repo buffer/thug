@@ -1,17 +1,16 @@
 import logging
 
 import thug
-
-from thug.DOM.Location import Location
-from thug.DOM.Navigator import Navigator
 from thug.DOM.HTMLInspector import HTMLInspector
 from thug.DOM.HTTPSession import HTTPSession
+from thug.DOM.Location import Location
 from thug.DOM.MIMEHandler import MIMEHandler
-from thug.ThugAPI.ThugOpts import ThugOpts
-from thug.ThugAPI.ThugVulnModules import ThugVulnModules
+from thug.DOM.Navigator import Navigator
 from thug.DOM.SchemeHandler import SchemeHandler
 from thug.Logging.ThugLogging import ThugLogging
 from thug.Magic.Magic import Magic
+from thug.ThugAPI.ThugOpts import ThugOpts
+from thug.ThugAPI.ThugVulnModules import ThugVulnModules
 
 configuration_path = thug.__configuration_path__
 

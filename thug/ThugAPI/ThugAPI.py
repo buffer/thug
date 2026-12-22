@@ -14,46 +14,43 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
+import logging
 import os
 import sys
-import logging
-
 from urllib.parse import urlparse
 
 import bs4
-
 from zope.interface import implementer
 
 import thug
-from thug.DOM.W3C import w3c
+from thug.Classifier.CookieClassifier import CookieClassifier
+from thug.Classifier.HTMLClassifier import HTMLClassifier
+from thug.Classifier.ImageClassifier import ImageClassifier
+from thug.Classifier.JSClassifier import JSClassifier
+from thug.Classifier.SampleClassifier import SampleClassifier
+from thug.Classifier.TextClassifier import TextClassifier
+from thug.Classifier.URLClassifier import URLClassifier
+from thug.Classifier.VBSClassifier import VBSClassifier
 from thug.DOM.DFT import DFT
-from thug.DOM.Window import Window
-from thug.DOM.HTTPSession import HTTPSession
 from thug.DOM.HTMLInspector import HTMLInspector
+from thug.DOM.HTTPSession import HTTPSession
+from thug.DOM.JSEngine import JSEngine
 from thug.DOM.MIMEHandler import MIMEHandler
 from thug.DOM.SchemeHandler import SchemeHandler
-from thug.WebTracking.WebTracking import WebTracking
-from thug.Encoding.Encoding import Encoding
-from thug.Magic.Magic import Magic
-from thug.Logging.ThugLogging import ThugLogging
+from thug.DOM.W3C import w3c
 from thug.DOM.W3C.Core.DOMImplementation import DOMImplementation
+from thug.DOM.Window import Window
+from thug.Encoding.Encoding import Encoding
+from thug.Logging.ThugLogging import ThugLogging
+from thug.Magic.Magic import Magic
+from thug.WebTracking.WebTracking import WebTracking
 
-from thug.DOM.JSEngine import JSEngine
-from thug.Classifier.JSClassifier import JSClassifier
-from thug.Classifier.VBSClassifier import VBSClassifier
-from thug.Classifier.URLClassifier import URLClassifier
-from thug.Classifier.HTMLClassifier import HTMLClassifier
-from thug.Classifier.TextClassifier import TextClassifier
-from thug.Classifier.CookieClassifier import CookieClassifier
-from thug.Classifier.SampleClassifier import SampleClassifier
-from thug.Classifier.ImageClassifier import ImageClassifier
-
-from .IThugAPI import IThugAPI
-from .ThugOpts import ThugOpts
-from .Watchdog import Watchdog
-from .OpaqueFilter import OpaqueFilter
 from .abstractmethod import abstractmethod
+from .IThugAPI import IThugAPI
+from .OpaqueFilter import OpaqueFilter
+from .ThugOpts import ThugOpts
 from .ThugVulnModules import ThugVulnModules
+from .Watchdog import Watchdog
 
 log = logging.getLogger("Thug")
 log.setLevel(logging.WARN)
@@ -469,11 +466,9 @@ class ThugAPI:
                 dft.run()
 
     def run_local(self, url):
-        from bs4.element import NavigableString
-        from bs4.element import CData
-        from bs4.element import Script
-        from lxml.html import tostring
+        from bs4.element import CData, NavigableString, Script
         from lxml.html import builder as E
+        from lxml.html import tostring
 
         self.__reset_classifiers_matches()
 

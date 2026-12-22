@@ -15,22 +15,23 @@
 # MA  02111-1307  USA
 
 
-import os
 import io
-import types
-import operator
 import json
 import logging
-import zipfile
+import operator
+import os
 import tempfile
+import types
+import zipfile
+
 import bs4
 import rarfile
 
 OCR_ENABLED = True
 
 try:
-    from PIL import Image
     import pytesseract
+    from PIL import Image
 except ImportError:  # pragma: no cover
     OCR_ENABLED = False
 

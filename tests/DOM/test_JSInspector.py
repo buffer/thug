@@ -1,9 +1,8 @@
 import logging
 
 import thug
-
-from thug.ThugAPI.ThugOpts import ThugOpts
 from thug.DOM.JSInspector import JSInspector
+from thug.ThugAPI.ThugOpts import ThugOpts
 
 configuration_path = thug.__configuration_path__
 

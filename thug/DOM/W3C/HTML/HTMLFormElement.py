@@ -2,9 +2,9 @@
 
 import logging
 
+from .attr_property import attr_property
 from .HTMLElement import HTMLElement
 from .HTMLFormControlsCollection import HTMLFormControlsCollection
-from .attr_property import attr_property
 
 log = logging.getLogger("Thug")
 

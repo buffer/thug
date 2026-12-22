@@ -1,5 +1,5 @@
-import os
 import logging
+import os
 
 from thug.ThugAPI.ThugAPI import ThugAPI
 

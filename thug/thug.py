@@ -19,10 +19,12 @@ import logging
 import os
 import sys
 
+from .Plugins.ThugPlugins import (
+    POST_ANALYSIS_PLUGINS,
+    PRE_ANALYSIS_PLUGINS,
+    ThugPlugins,
+)
 from .ThugAPI import ThugAPI
-from .Plugins.ThugPlugins import ThugPlugins
-from .Plugins.ThugPlugins import PRE_ANALYSIS_PLUGINS
-from .Plugins.ThugPlugins import POST_ANALYSIS_PLUGINS
 
 log = logging.getLogger("Thug")
 log.setLevel(logging.WARN)
@@ -552,8 +554,8 @@ def main():
     if not os.getenv("THUG_PROFILE", None):
         Thug(args)()
     else:
-        import io
         import cProfile
+        import io
         import pstats
         import tempfile
 

@@ -23,6 +23,7 @@
 #   - Converted to YARA rules
 
 import logging
+
 from .BaseClassifier import BaseClassifier
 
 log = logging.getLogger("Thug")

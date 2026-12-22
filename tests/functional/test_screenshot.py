@@ -1,6 +1,5 @@
 import logging
 
-
 from thug.ThugAPI.ThugAPI import ThugAPI
 
 log = logging.getLogger("Thug")

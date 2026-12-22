@@ -1,10 +1,10 @@
 import logging
+
 import pytest
 
 import thug
-
-from thug.ThugAPI.ThugOpts import ThugOpts
 from thug.DOM.HTTPSession import HTTPSession
+from thug.ThugAPI.ThugOpts import ThugOpts
 
 configuration_path = thug.__configuration_path__
 

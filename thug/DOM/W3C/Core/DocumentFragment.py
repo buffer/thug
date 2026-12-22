@@ -1,6 +1,7 @@
 # DocumentFragment.py
 
 import logging
+
 import bs4
 
 from .Node import Node

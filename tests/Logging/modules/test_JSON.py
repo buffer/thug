@@ -1,15 +1,15 @@
 # coding=utf-8
-import os
 import io
-import shutil
 import logging
+import os
+import shutil
 
 import thug
-from thug.ThugAPI.ThugOpts import ThugOpts
-from thug.Logging.modules.JSON import JSON
-from thug.ThugAPI.ThugVulnModules import ThugVulnModules
-from thug.Logging.ThugLogging import ThugLogging
 from thug.Encoding.Encoding import Encoding
+from thug.Logging.modules.JSON import JSON
+from thug.Logging.ThugLogging import ThugLogging
+from thug.ThugAPI.ThugOpts import ThugOpts
+from thug.ThugAPI.ThugVulnModules import ThugVulnModules
 
 configuration_path = thug.__configuration_path__
 

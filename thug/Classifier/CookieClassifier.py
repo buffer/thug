@@ -15,6 +15,7 @@
 # MA  02111-1307  USA
 
 import logging
+
 from .BaseClassifier import BaseClassifier
 
 log = logging.getLogger("Thug")

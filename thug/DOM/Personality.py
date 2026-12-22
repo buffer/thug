@@ -14,10 +14,10 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import sys
-import os
 import json
 import logging
+import os
+import sys
 
 log = logging.getLogger("Thug")
 

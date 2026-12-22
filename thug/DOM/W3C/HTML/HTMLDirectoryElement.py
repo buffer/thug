@@ -1,7 +1,7 @@
 # HTMLDirectoryElement.py
 
-from .HTMLElement import HTMLElement
 from .bool_property import bool_property
+from .HTMLElement import HTMLElement
 
 
 class HTMLDirectoryElement(HTMLElement):

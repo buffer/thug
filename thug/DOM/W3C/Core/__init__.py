@@ -24,10 +24,10 @@ from .Attr import Attr
 from .CDATASection import CDATASection
 from .CharacterData import CharacterData
 from .Comment import Comment
-from .DOMException import DOMException
 from .Document import Document
 from .DocumentFragment import DocumentFragment
 from .DocumentType import DocumentType
+from .DOMException import DOMException
 from .Element import Element
 from .Entity import Entity
 from .EntityReference import EntityReference

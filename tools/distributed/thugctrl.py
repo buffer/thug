@@ -1,21 +1,21 @@
 # thugctrl.py
+
 """Thug Control
 
 Send commands to Thug
 
 """
 
-import json
-import datetime
 import argparse
 import configparser
-
+import datetime
+import json
 from urllib.parse import urlparse
 
 import pika
 
 
-class ThugCtrl(object):
+class ThugCtrl:
     """Thug remote control"""
 
     def __init__(
@@ -94,7 +94,7 @@ class ThugCtrl(object):
         self.send_command(data)
 
 
-class ThugCollect(object):
+class ThugCollect:
     """A class collecting thug results"""
 
     def process(self, data):

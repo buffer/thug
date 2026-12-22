@@ -1,8 +1,7 @@
-import os
 import json
+import os
 
-from thug.Logging.modules.Mapper import DictDiffer
-from thug.Logging.modules.Mapper import Mapper
+from thug.Logging.modules.Mapper import DictDiffer, Mapper
 
 
 class TestDictDiffer:

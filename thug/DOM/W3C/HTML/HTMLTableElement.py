@@ -1,16 +1,17 @@
 # HTMLTableElement.py
 
 import logging
+
 import bs4
 
 from thug.DOM.W3C.Core.DOMException import DOMException
 
-from .HTMLElement import HTMLElement
+from .attr_property import attr_property
 from .HTMLCollection import HTMLCollection
+from .HTMLElement import HTMLElement
+from .HTMLTableCaptionElement import HTMLTableCaptionElement
 from .HTMLTableRowElement import HTMLTableRowElement
 from .HTMLTableSectionElement import HTMLTableSectionElement
-from .HTMLTableCaptionElement import HTMLTableCaptionElement
-from .attr_property import attr_property
 
 log = logging.getLogger("Thug")
 

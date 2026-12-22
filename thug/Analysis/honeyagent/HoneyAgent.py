@@ -15,11 +15,12 @@
 # MA  02111-1307  USA
 
 
-import os
 import base64
-import tempfile
-import logging
 import configparser
+import logging
+import os
+import tempfile
+
 import requests
 
 log = logging.getLogger("Thug")

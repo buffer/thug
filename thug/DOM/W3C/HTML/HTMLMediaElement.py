@@ -4,12 +4,11 @@ import logging
 
 from thug.DOM.W3C.DOMTokenList import DOMTokenList
 
-from .HTMLElement import HTMLElement
+from .attr_property import attr_property
 from .AudioTrackList import AudioTrackList
+from .HTMLElement import HTMLElement
 from .TextTrackList import TextTrackList
 from .TimeRanges import TimeRanges
-
-from .attr_property import attr_property
 
 log = logging.getLogger("Thug")
 

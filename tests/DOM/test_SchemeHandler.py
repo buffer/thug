@@ -1,7 +1,6 @@
 import logging
 
 import thug
-
 from thug.DOM.SchemeHandler import SchemeHandler
 from thug.Logging.ThugLogging import ThugLogging
 from thug.ThugAPI.ThugOpts import ThugOpts
