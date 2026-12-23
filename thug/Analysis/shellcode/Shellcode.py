@@ -65,7 +65,7 @@ class Shellcode:
                 )
                 is None
             ):
-                log.ThugLogging.add_behavior_warn(
+                log.ThugLogging.add_behavior_warn(  # pragma: no cover
                     "[URLDownloadToFile] Fetch failed", snippet=self.snippet
                 )
 

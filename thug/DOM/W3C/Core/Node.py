@@ -285,7 +285,9 @@ class Node(JSClass, EventTarget):
 
         parent = getattr(newChild, "parentNode", None)
         if parent and self.is_readonly(parent):
-            raise DOMException(DOMException.NO_MODIFICATION_ALLOWED_ERR)
+            raise DOMException(  # pragma: no cover
+                DOMException.NO_MODIFICATION_ALLOWED_ERR
+            )
 
         if not newChild or not oldChild:
             raise DOMException(DOMException.HIERARCHY_REQUEST_ERR)
