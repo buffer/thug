@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # LoggingModules.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -16,9 +14,7 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-from .modules import JSON
-from .modules import MongoDB
-from .modules import ElasticSearch
+from .modules import JSON, ElasticSearch, MongoDB
 
 LoggingModules = {
     "json": JSON.JSON,

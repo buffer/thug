@@ -1,12 +1,11 @@
 import logging
 
-
 from thug.ThugAPI.ThugAPI import ThugAPI
 
 log = logging.getLogger("Thug")
 
 
-class TestScreenshot(object):
+class TestScreenshot:
     def do_perform_test(self, caplog, url, expected, type_="remote"):
         thug = ThugAPI()
 
@@ -18,7 +17,7 @@ class TestScreenshot(object):
         thug.set_ssl_verify()
         thug.log_init(url)
 
-        m = getattr(thug, "run_{}".format(type_))
+        m = getattr(thug, f"run_{type_}")
         m(url)
 
         records = [r.message for r in caplog.records]

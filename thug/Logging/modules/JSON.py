@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # JSON.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -19,12 +17,12 @@
 # Author:   Thorsten Sick <thorsten.sick@avira.com> from Avira
 #           (developed for the iTES Project http://ites-project.org)
 
-import os
+import base64
+import datetime
 import io
 import json
-import base64
 import logging
-import datetime
+import os
 
 import thug
 
@@ -117,7 +115,7 @@ class JSON:
         @data  data to encode properly
         """
         if not data:
-            return str()
+            return ""
 
         try:
             if isinstance(data, str):
@@ -129,7 +127,7 @@ class JSON:
 
             return enc_data.replace("\n", "").strip() if drop_spaces else enc_data
         except UnicodeDecodeError:  # pragma: no cover
-            return str()
+            return ""
 
     def set_url(self, url):
         if not self.json_enabled:
@@ -186,7 +184,7 @@ class JSON:
         if flags is None:
             flags = {}
 
-        if "exploit" in flags and flags["exploit"]:
+        if flags.get("exploit"):
             self.add_behavior_warn(f"[Exploit] {source} -- {method} --> {destination}")
         else:
             self.add_behavior_warn(f"{source} -- {method} --> {destination}")
@@ -208,7 +206,7 @@ class JSON:
 
         try:
             content = self.fix(data.get("content", "NOT AVAILABLE"))
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.info("[ERROR][get_content] %s", str(e))
 
         return content

@@ -1,7 +1,6 @@
 import logging
 
 import thug
-
 from thug.DOM.SchemeHandler import SchemeHandler
 from thug.Logging.ThugLogging import ThugLogging
 from thug.ThugAPI.ThugOpts import ThugOpts
@@ -13,12 +12,12 @@ log.personalities_path = thug.__personalities_path__ if configuration_path else 
 log.configuration_path = thug.__configuration_path__
 
 log.ThugOpts = ThugOpts()
-log.PyHooks = dict()
+log.PyHooks = {}
 
 log.ThugLogging = ThugLogging()
 
 
-class TestSchemeHandler(object):
+class TestSchemeHandler:
     def test_hcp(self):
         handler = SchemeHandler()
 

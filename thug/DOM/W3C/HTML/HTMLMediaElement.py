@@ -1,15 +1,14 @@
-#!/usr/bin/env python
+# HTMLMediaElement.py
 
 import logging
 
 from thug.DOM.W3C.DOMTokenList import DOMTokenList
 
-from .HTMLElement import HTMLElement
+from .attr_property import attr_property
 from .AudioTrackList import AudioTrackList
+from .HTMLElement import HTMLElement
 from .TextTrackList import TextTrackList
 from .TimeRanges import TimeRanges
-
-from .attr_property import attr_property
 
 log = logging.getLogger("Thug")
 
@@ -66,7 +65,7 @@ class HTMLMediaElement(HTMLElement):
 
         try:
             self.doc.window._navigator.fetch(src)
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             return
 
     src = property(get_src, set_src)

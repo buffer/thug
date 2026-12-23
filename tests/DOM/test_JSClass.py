@@ -6,7 +6,7 @@ class JSClassTest(JSClass):
         self.value = value
 
 
-class TestJSClass(object):
+class TestJSClass:
     def getter(self):
         return "foobar"
 

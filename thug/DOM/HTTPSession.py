@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # HTTPSession.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -17,9 +15,9 @@
 # MA  02111-1307  USA
 
 import logging
-import sys
 import socket
 import ssl
+import sys
 import urllib.parse
 
 import requests
@@ -56,7 +54,7 @@ class HTTPSession:
 
         try:
             self.__check_proxy_alive(url.hostname, url.port)
-        except Exception as e:  # pylint:disable=broad-except
+        except Exception as e:
             log.critical("[CRITICAL] Proxy not available. Aborting the analysis!")
 
             if log.ThugOpts.raise_for_proxy:
@@ -84,7 +82,7 @@ class HTTPSession:
 
     def __init_download_prevention(self):
         if not log.ThugOpts.download_prevent:
-            self.download_prevented_mimetypes = tuple()
+            self.download_prevented_mimetypes = ()
             return
 
         mimetypes = ["audio/", "video/"]
@@ -127,30 +125,21 @@ class HTTPSession:
         return url
 
     def is_download_prevented(self, mimetype=None):
-        if mimetype and mimetype.startswith(self.download_prevented_mimetypes):
-            return True
-
-        return False
+        return bool(mimetype and mimetype.startswith(self.download_prevented_mimetypes))
 
     @staticmethod
     def is_data_uri(url):
         if url.lower().startswith("data:"):
             return True
 
-        if url.startswith(("'", '"')) and url[1:].lower().startswith("data:"):
-            return True  # pragma: no cover
-
-        return False
+        return url.startswith(("'", '"')) and url[1:].lower().startswith("data:")
 
     @staticmethod
     def is_blob_uri(url):
         if url.lower().startswith("blob:"):
             return True
 
-        if url.startswith(("'", '"')) and url[1:].lower().startswith("blob:"):
-            return True  # pragma: no cover
-
-        return False
+        return url.startswith(("'", '"')) and url[1:].lower().startswith("blob:")
 
     def normalize_url(self, window, url):
         url = url.strip()
@@ -268,7 +257,7 @@ class HTTPSession:
             )
             log.ThugLogging.ssl_certs[(_url.netloc, port)] = certificate
             log.ThugLogging.log_certificate(url, certificate)
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.warning("[SSL ERROR] %s", str(e))
 
     def fetch(
@@ -297,7 +286,7 @@ class HTTPSession:
 
         try:
             async_prefetcher = getattr(log.DFT, "async_prefetcher", None)
-        except Exception:  # pylint: disable=broad-except
+        except Exception:  # noqa: BLE001
             async_prefetcher = None
 
         if async_prefetcher:

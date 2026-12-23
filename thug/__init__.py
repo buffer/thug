@@ -1,5 +1,5 @@
-import os
 import importlib.resources
+import os
 
 import appdirs
 

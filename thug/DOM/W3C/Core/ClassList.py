@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# ClassList.py
 
 import logging
 

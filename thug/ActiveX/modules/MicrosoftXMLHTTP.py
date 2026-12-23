@@ -1,9 +1,9 @@
 # Microsoft XMLHTTP
 
 import logging
+
 # from urllib.parse import urlparse
 # from urllib.parse import urlunparse
-
 from lxml.html import builder as E
 from lxml.html import tostring
 
@@ -68,7 +68,7 @@ def open(self, bstrMethod, bstrUrl, varAsync=True, varUser=None, varPassword=Non
 def send(self, varBody=None):
     msg = "send"
     if varBody:
-        msg = f"{msg}('{str(varBody)}')"
+        msg = f"{msg}('{varBody!s}')"
 
     log.ThugLogging.add_behavior_warn(f"[Microsoft XMLHTTP ActiveX] {msg}")
     log.ThugLogging.add_behavior_warn(
@@ -94,7 +94,7 @@ def send(self, varBody=None):
             body=varBody,
             redirect_type="Microsoft XMLHTTP",
         )
-    except Exception:  # pylint:disable=broad-except
+    except Exception:  # noqa: BLE001
         log.ThugLogging.add_behavior_warn("[Microsoft XMLHTTP ActiveX] Fetch failed")
         self.dispatchEvent("timeout")
         self.dispatchEvent("error")

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# DOMTokenList.py
 
 import logging
 
@@ -26,7 +26,7 @@ class DOMTokenList:
         return len(self.tokens)
 
     def item(self, index):
-        return self.tokens[index] if index in range(0, len(self.tokens)) else None
+        return self.tokens[index] if index in range(len(self.tokens)) else None
 
     def contains(self, token):
         return token in self.tokens

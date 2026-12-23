@@ -1,10 +1,10 @@
-#!/usr/bin/env python
+# HTMLVideoElement.py
 
 import logging
 
-from .HTMLMediaElement import HTMLMediaElement
 from .attr_property import attr_property
 from .bool_property import bool_property
+from .HTMLMediaElement import HTMLMediaElement
 
 log = logging.getLogger("Thug")
 

@@ -1,10 +1,10 @@
 import logging
+
 import pytest
 
 import thug
-
-from thug.ThugAPI.ThugOpts import ThugOpts
 from thug.DOM.HTTPSession import HTTPSession
+from thug.ThugAPI.ThugOpts import ThugOpts
 
 configuration_path = thug.__configuration_path__
 
@@ -23,7 +23,7 @@ class WindowDict(dict):
         return self[key]
 
 
-class TestHTTPSession(object):
+class TestHTTPSession:
     def test_invalid_proxy_1(self):
         with pytest.raises(SystemExit):
             HTTPSession("invalid")

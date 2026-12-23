@@ -25,8 +25,8 @@ def LaunchApp(self, prog, args, unk):  # pylint:disable=unused-argument
 
 def SetRegValue(self, key, section, keyname, value):
     log.ThugLogging.add_behavior_warn(
-        f"[HP Info Center ActiveX] SetRegValue: {str(key)}/{str(section)}/{str(keyname)} "
-        f"set to {str(value)}",
+        f"[HP Info Center ActiveX] SetRegValue: {key!s}/{section!s}/{keyname!s} "
+        f"set to {value!s}",
         "CVE-2007-6332",
     )
 
@@ -50,7 +50,7 @@ def SetRegValue(self, key, section, keyname, value):
 def GetRegValue(self, key, section, keyname):
     log.ThugLogging.add_behavior_warn(
         f"[HP Info Center ActiveX] GetRegValue, reading: "
-        f"{str(key)}/{str(section)}/{str(keyname)}",
+        f"{key!s}/{section!s}/{keyname!s}",
         "CVE-2007-6333",
     )
 

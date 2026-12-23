@@ -1,10 +1,10 @@
-#!/usr/bin/env python
+# HTMLTextAreaElement.py
 
-from .HTMLElement import HTMLElement
 from .attr_property import attr_property
 from .bool_property import bool_property
-from .text_property import text_property
 from .form_property import form_property
+from .HTMLElement import HTMLElement
+from .text_property import text_property
 
 
 class HTMLTextAreaElement(HTMLElement):

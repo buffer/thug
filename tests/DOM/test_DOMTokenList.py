@@ -1,7 +1,7 @@
 from thug.DOM.W3C.DOMTokenList import DOMTokenList
 
 
-class TestDOMTokenList(object):
+class TestDOMTokenList:
     def testDOMTokenList(self):
         domtokenlist = DOMTokenList(["download", "fullscreen", "remoteplayback"])
 

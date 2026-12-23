@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # HTMLInspector.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -16,9 +14,9 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import os
-import logging
 import json
+import logging
+import os
 
 import bs4
 
@@ -80,7 +78,7 @@ class HTMLInspector:
         if modified:
             try:
                 snippet = str(soup)
-            except Exception:  # pragma: no cover,pylint:disable=broad-except
+            except Exception:  # pragma: no cover  # noqa: BLE001
                 return
 
             log.ThugLogging.add_behavior_warn(

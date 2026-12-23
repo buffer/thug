@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # Mapper.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -23,9 +21,9 @@
 #           - pydot support                 (Angelo Dell'Aera <angelo.dellaera@honeynet.org>)
 #           - Replace pydot with pygraphviz (Angelo Dell'Aera <angelo.dellaera@honeynet.org>)
 
-import os
 import json
-
+import logging
+import os
 from urllib.parse import urlparse
 
 try:
@@ -34,6 +32,8 @@ try:
     PYGRAPHVIZ_MODULE = True
 except ImportError:  # pragma: no cover
     PYGRAPHVIZ_MODULE = False
+
+log = logging.getLogger("Thug")
 
 
 class DictDiffer:
@@ -59,14 +59,10 @@ class DictDiffer:
         return self.set_past - self.intersect
 
     def changed(self):
-        return set(
-            o for o in self.intersect if self.past_dict[o] != self.current_dict[o]
-        )
+        return {o for o in self.intersect if self.past_dict[o] != self.current_dict[o]}
 
     def unchanged(self):
-        return set(
-            o for o in self.intersect if self.past_dict[o] == self.current_dict[o]
-        )
+        return {o for o in self.intersect if self.past_dict[o] == self.current_dict[o]}
 
     def anychange(self):
         return self.added() or self.removed() or self.changed()
@@ -316,8 +312,8 @@ class Mapper:
         try:
             self.graph.layout(prog="dot")
             self.graph.draw(self.svgfile, format="svg")
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
-            pass
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
+            log.warning("[write_svg] Error: %s", str(e))
 
     def activate(self, conto):
         """
@@ -363,6 +359,6 @@ class Mapper:
         res = ""
         for con in self.data["connections"]:
             if con["display"]:
-                res += f"{str(con['source'])} -- {str(con['method'])} --> {str(con['destination'])} {os.linesep}"
+                res += f"{con['source']!s} -- {con['method']!s} --> {con['destination']!s} {os.linesep}"
 
         return res

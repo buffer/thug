@@ -29,7 +29,7 @@ def PrintSnapshot(self, SnapshotPath="", CompressedPath=""):
 
     try:
         self._window._navigator.fetch(url, redirect_type="CVE-2008-2463")
-    except Exception:  # pragma: no cover,pylint:disable=broad-except
+    except Exception:  # pragma: no cover  # noqa: BLE001
         log.ThugLogging.add_behavior_warn(
             "[Microsoft Access Snapshot Viewer ActiveX] Fetch failed"
         )

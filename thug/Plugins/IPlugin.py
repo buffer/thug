@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # IPlugin.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -28,4 +26,3 @@ class IPlugin(zope.interface.Interface):
         @thug:  Thug class main instance
         @log:   Thug root logger
         """
-        pass

@@ -1,11 +1,11 @@
-#!/usr/bin/env python
+# HTMLSelectElement.py
 
 from thug.DOM.W3C.Core.DOMException import DOMException
 
-from .HTMLElement import HTMLElement
-from .HTMLOptionsCollection import HTMLOptionsCollection
 from .attr_property import attr_property
 from .bool_property import bool_property
+from .HTMLElement import HTMLElement
+from .HTMLOptionsCollection import HTMLOptionsCollection
 
 
 class HTMLSelectElement(HTMLElement):

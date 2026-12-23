@@ -36,5 +36,5 @@ def Comp_Download(self, arg0, arg1):
 
     try:
         self._window._navigator.fetch(url, redirect_type="EnjoySAP Exploit")
-    except Exception:  # pylint:disable=broad-except
+    except Exception:  # noqa: BLE001
         log.ThugLogging.add_behavior_warn("[EnjoySAP ActiveX] Fetch failed")

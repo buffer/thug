@@ -1,3 +1,5 @@
+# ruff: noqa: SIM115
+
 import os
 
 from thug.Logging.SampleLogging import SampleLogging

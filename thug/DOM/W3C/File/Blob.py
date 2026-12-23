@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # Blob.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -19,8 +17,8 @@
 # File API
 # https://w3c.github.io/FileAPI/
 
-from promise import Promise
 import spiv
+from promise import Promise
 
 from thug.DOM.JSClass import JSClass
 from thug.DOM.W3C.Core.DOMException import DOMException

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLCollection.py
 
 import logging
 

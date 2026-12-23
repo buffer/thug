@@ -1,4 +1,5 @@
-#!/usr/bin/env python
+# thugd.py
+
 """
 Thug daemon
 
@@ -6,18 +7,18 @@ By thorsten.sick@avira.com
 For the iTES project (www.ites-project.org)
 """
 
-import os
-import sys
-import json
-import shutil
 import argparse
-import subprocess
 import configparser
+import json
+import os
+import shutil
+import subprocess
+import sys
 
 import pika
 
 
-class Thugd(object):
+class Thugd:
     """
     A class waiting for jobs, starting thug, returning results
     """
@@ -76,11 +77,7 @@ class Thugd(object):
 
         channel.queue_declare(queue=self.queue, durable=True)
         print(
-            "[*] Waiting for messages on %s %s (press CTRL+C to exit)"
-            % (
-                self.host,
-                self.queue,
-            )
+            f"[*] Waiting for messages on {self.host} {self.queue} (press CTRL+C to exit)"
         )
 
         channel.basic_qos(prefetch_count=1)
@@ -116,7 +113,7 @@ class Thugd(object):
             ),
         )
 
-        print("[x] Sent %r" % (message,))
+        print(f"[x] Sent {message!r}")
         connection.close()
 
     def copy_to_result(self, frompath, job):
@@ -170,7 +167,7 @@ class Thugd(object):
         self.send_results(res)
 
     def callback(self, ch, method, properties, body):
-        print("[x] Received %r" % (body,))
+        print(f"[x] Received {body!r}")
 
         if not self.clear:
             self.process(json.loads(body))

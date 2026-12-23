@@ -1,11 +1,12 @@
-import os
 import collections.abc
+import os
+from typing import ClassVar
 
 
 class JSClass:
-    __properties__ = {}
-    __methods__ = {}
-    __watchpoints__ = {}
+    __properties__: ClassVar[dict] = {}
+    __methods__: ClassVar[dict] = {}
+    __watchpoints__: ClassVar[dict] = {}
 
     def __str__(self):
         return self.toString()

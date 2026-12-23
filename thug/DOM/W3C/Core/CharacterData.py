@@ -1,7 +1,7 @@
-#!/usr/bin/env python
+# CharacterData.py
 
-from .Node import Node
 from .DOMException import DOMException
+from .Node import Node
 
 
 class CharacterData(Node):

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# NodeType.py
 
 
 class NodeType:

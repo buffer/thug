@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLTitleElement.py
 
 from .HTMLElement import HTMLElement
 from .text_property import text_property

@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # Shellcode.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -72,7 +70,7 @@ class Shellcode:
                 )
 
             log.ThugLogging.shellcode_urls.add(url)
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             log.ThugLogging.add_behavior_warn(
                 "[URLDownloadToFile] Fetch failed", snippet=self.snippet
             )
@@ -112,7 +110,7 @@ class Shellcode:
             self.window._navigator.fetch(
                 url, redirect_type="WinExec", snippet=self.snippet
             )
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             log.ThugLogging.add_behavior_warn(
                 "[WinExec] Fetch failed", snippet=self.snippet
             )
@@ -209,7 +207,7 @@ class Shellcode:
     ):  # pragma: no cover,pylint:disable=unused-argument
         rv = func(params)
 
-        pCaller, szURL, szFileName, dwReserved, lpfnCB = params  # pylint:disable=unused-variable
+        _pCaller, szURL, _szFileName, _dwReserved, _lpfnCB = params  # pylint:disable=unused-variable
         self.retrieve_URLDownloadToFile(szURL)
 
         return rv
@@ -219,7 +217,7 @@ class Shellcode:
     ):  # pragma: no cover,pylint:disable=unused-argument
         rv = func(params)
 
-        lpCmdLine, uCmdShow = params  # pylint:disable=unused-variable
+        lpCmdLine, _uCmdShow = params  # pylint:disable=unused-variable
 
         uncs = [
             p.strip('"').strip("'") for p in lpCmdLine.split() if p.startswith("\\\\")
@@ -263,7 +261,7 @@ class Shellcode:
 
         try:
             sc = self.build_shellcode(shellcode)
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.info("Shellcode building error (%s)", str(e))
             return
 

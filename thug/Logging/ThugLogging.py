@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # ThugLogging.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -16,17 +14,17 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import os
-import operator
-import types
+import configparser
 import copy
-import uuid
-import random
-import string
 import errno
 import hashlib
 import logging
-import configparser
+import operator
+import os
+import random
+import string
+import types
+import uuid
 
 from thug.Analysis.awis.AWIS import AWIS
 from thug.Analysis.context.ContextAnalyzer import ContextAnalyzer
@@ -36,9 +34,9 @@ from thug.Analysis.screenshot.Screenshot import Screenshot
 from thug.Analysis.shellcode.Shellcode import Shellcode
 
 from .BaseLogging import BaseLogging
-from .SampleLogging import SampleLogging
-from .LoggingModules import LoggingModules
 from .Features import Features
+from .LoggingModules import LoggingModules
+from .SampleLogging import SampleLogging
 
 log = logging.getLogger("Thug")
 
@@ -126,7 +124,7 @@ class ThugLogging(BaseLogging, SampleLogging):
                 self.modules[name.strip()] = module()
 
         for m in self.modules.values():
-            for fmt in getattr(m, "formats", tuple()):
+            for fmt in getattr(m, "formats", ()):
                 self.formats.add(fmt)  # pragma: no cover
 
     def resolve_method(self, name):
@@ -485,7 +483,7 @@ class ThugLogging(BaseLogging, SampleLogging):
         try:
             with open(fname, "wb") as fd:
                 fd.write(content)
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.warning(str(e))
 
         return fname

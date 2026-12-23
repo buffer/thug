@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # thug.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -21,13 +19,15 @@ import logging
 import os
 import sys
 
+from .Plugins.ThugPlugins import (
+    POST_ANALYSIS_PLUGINS,
+    PRE_ANALYSIS_PLUGINS,
+    ThugPlugins,
+)
 from .ThugAPI import ThugAPI
-from .Plugins.ThugPlugins import ThugPlugins
-from .Plugins.ThugPlugins import PRE_ANALYSIS_PLUGINS
-from .Plugins.ThugPlugins import POST_ANALYSIS_PLUGINS
 
 log = logging.getLogger("Thug")
-log.setLevel(logging.WARN)
+log.setLevel(logging.WARNING)
 
 
 class Thug(ThugAPI):
@@ -74,9 +74,9 @@ class Thug(ThugAPI):
             self.list_ua()
 
         p = (
-            getattr(self, "run_local")
+            getattr(self, "run_local", None)
             if self.args.local or self.args.local_nofetch
-            else getattr(self, "run_remote")
+            else getattr(self, "run_remote", None)
         )
 
         self.set_raise_for_proxy(False)
@@ -554,8 +554,8 @@ def main():
     if not os.getenv("THUG_PROFILE", None):
         Thug(args)()
     else:
-        import io
         import cProfile
+        import io
         import pstats
         import tempfile
 

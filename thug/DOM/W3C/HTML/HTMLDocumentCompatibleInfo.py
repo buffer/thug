@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLDocumentCompatibleInfo.py
 
 
 class HTMLDocumentCompatibleInfo:

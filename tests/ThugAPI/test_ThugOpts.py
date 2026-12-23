@@ -1,5 +1,6 @@
-import pytest
 import logging
+
+import pytest
 
 import thug
 from thug.ThugAPI.ThugOpts import ThugOpts

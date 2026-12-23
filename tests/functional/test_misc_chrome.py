@@ -1,12 +1,12 @@
-import os
 import logging
+import os
 
 from thug.ThugAPI.ThugAPI import ThugAPI
 
 log = logging.getLogger("Thug")
 
 
-class TestMiscSamplesChrome(object):
+class TestMiscSamplesChrome:
     cwd_path = os.path.dirname(os.path.realpath(__file__))
     misc_path = os.path.join(cwd_path, os.pardir, "samples/misc")
 
@@ -685,7 +685,7 @@ class TestMiscSamplesChrome(object):
         sample = os.path.join(self.misc_path, "testFrame.html")
         expected = [
             "[frame redirection]",
-            "Alert Text: https://buffer.github.io/thug/"
+            "Alert Text: https://buffer.github.io/thug/",
             "Alert Text: data:text/html,<script>alert('Hello world');</script>",
         ]
 

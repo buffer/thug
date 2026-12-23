@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # ThugOpts.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -16,9 +14,8 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import sys
 import logging
-
+import sys
 from urllib.parse import urlparse
 
 from thug.DOM.Personality import Personality

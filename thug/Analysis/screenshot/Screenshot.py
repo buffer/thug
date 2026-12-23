@@ -48,5 +48,5 @@ class Screenshot:
                 screenshot = page.screenshot(type="png", full_page=True)
                 browser.close()
                 log.ThugLogging.log_screenshot(url, screenshot)
-            except Exception as e:  # pragma: no cover
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
                 log.warning("[SCREENSHOT] Error: %s", str(e))

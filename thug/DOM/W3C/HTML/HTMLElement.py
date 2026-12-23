@@ -1,15 +1,16 @@
-#!/usr/bin/env python
+# HTMLElement.py
 
+import io
 import logging
 import random
 
-import io
 import bs4
 
 from thug.DOM.W3C.Core.DOMException import DOMException
 from thug.DOM.W3C.Core.Element import Element
-from .Dataset import Dataset
+
 from .attr_property import attr_property
+from .Dataset import Dataset
 
 log = logging.getLogger("Thug")
 
@@ -20,7 +21,6 @@ class HTMLElement(Element):
     id = attr_property("id")
     lang = attr_property("lang")
     title = attr_property("title")
-    lang = attr_property("lang")
 
     def __init__(self, doc, tag):
         Element.__init__(self, doc, tag)
@@ -61,10 +61,10 @@ class HTMLElement(Element):
 
     def __getattr__(self, key):
         if key in log.DFT.handled_on_events:
-            return None
+            return
 
         if key in log.DFT._on_events:
-            return None
+            return
 
         log.info("[HTMLElement] Undefined: %s", key)
         raise AttributeError

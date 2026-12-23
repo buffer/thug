@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # MIMEHandler.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -17,22 +15,23 @@
 # MA  02111-1307  USA
 
 
-import os
 import io
-import types
-import operator
 import json
 import logging
-import zipfile
+import operator
+import os
 import tempfile
+import types
+import zipfile
+
 import bs4
 import rarfile
 
 OCR_ENABLED = True
 
 try:
-    from PIL import Image
     import pytesseract
+    from PIL import Image
 except ImportError:  # pragma: no cover
     OCR_ENABLED = False
 
@@ -303,8 +302,8 @@ class MIMEHandler(dict):
             try:
                 if handler(url, content):
                     return True
-            except Exception:  # pragma: no cover,pylint:disable=broad-except
-                pass
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
+                log.warning("[handle_fallback] Error: %s", str(e))
 
         return False
 
@@ -322,13 +321,9 @@ class MIMEHandler(dict):
             self.perform_ocr_analysis(url, content)
 
         if self.image_hook_enabled:
-            hook = getattr(self, "handle_image_hook")
-            hook(
-                (
-                    url,
-                    content,
-                )
-            )
+            hook = getattr(self, "handle_image_hook", None)
+            if hook:
+                hook((url, content))
 
         return True
 
@@ -338,7 +333,7 @@ class MIMEHandler(dict):
             if ocr_result:
                 log.ThugLogging.log_image_ocr(url, ocr_result)
                 log.ImageClassifier.classify(url, ocr_result)
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.warning("[OCR] Error: %s", str(e))
             return False
 
@@ -348,7 +343,7 @@ class MIMEHandler(dict):
         try:
             fp = io.BytesIO(content)
             img = Image.open(fp)
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.warning("[OCR] Error: %s", str(e))
             return
 
@@ -372,7 +367,7 @@ class MIMEHandler(dict):
 
         try:
             zipdata = zipfile.ZipFile(fp)  # pylint: disable=consider-using-with
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.warning("[MIMEHANDLER (ZIP)][ERROR] %s", str(e))
             return False
 
@@ -383,7 +378,7 @@ class MIMEHandler(dict):
 
             try:
                 data = zipdata.read(filename)
-            except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
                 log.warning("[MIMEHANDLER (ZIP)][ERROR] %s", str(e))
                 continue
 
@@ -397,9 +392,7 @@ class MIMEHandler(dict):
                     try:
                         with window.context as ctxt:
                             ctxt.eval(data)
-                    except (
-                        Exception
-                    ) as e:  # pragma: no cover,pylint:disable=broad-except
+                    except Exception as e:  # pragma: no cover  # noqa: BLE001
                         log.warning("[MIMEHANDLER (ZIP)][ERROR] %s", str(e))
 
                 sample = log.ThugLogging.log_file(data, url, sampletype="JS")
@@ -412,7 +405,7 @@ class MIMEHandler(dict):
 
             try:
                 md5 = sample["md5"]
-            except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
                 log.warning("[MIMEHANDLER (ZIP)][ERROR] %s", str(e))
                 continue
 
@@ -434,7 +427,7 @@ class MIMEHandler(dict):
 
         try:
             rardata = rarfile.RarFile(rfile)
-        except Exception as e:  # pylint:disable=broad-except
+        except Exception as e:  # noqa: BLE001
             log.warning("[MIMEHANDLER (RAR)][ERROR] %s", str(e))
             os.remove(rfile)
             return False
@@ -444,7 +437,7 @@ class MIMEHandler(dict):
         for filename in rardata.namelist():
             try:
                 data = rardata.read(filename)
-            except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
                 log.warning("[MIMEHANDLER (RAR)][ERROR] %s", str(e))
                 continue
 
@@ -457,7 +450,7 @@ class MIMEHandler(dict):
 
             try:
                 md5 = sample["md5"]
-            except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
                 log.warning("[MIMEHANDLER (RAR)][ERROR] %s", str(e))
                 continue
 
@@ -480,14 +473,15 @@ class MIMEHandler(dict):
 
         try:
             soup = bs4.BeautifulSoup(data, "lxml")
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
+            log.warning("[handle_java_jnlp] Error: %s", str(e))
             return
 
         jnlp = soup.find("jnlp")
         if jnlp is None:  # pragma: no cover
             return
 
-        codebase = jnlp.attrs["codebase"] if "codebase" in jnlp.attrs else ""
+        codebase = jnlp.attrs.get("codebase", "")
 
         log.ThugLogging.add_behavior_warn(
             description="[JNLP Detected]", method="Dynamic Analysis"
@@ -505,15 +499,16 @@ class MIMEHandler(dict):
                 log.DFT.window._navigator.fetch(
                     url, headers=headers, redirect_type="JNLP"
                 )
-            except Exception:  # pragma: no cover,pylint:disable=broad-except
-                pass
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
+                log.warning("[handle_java_jnlp] Error: %s", str(e))
 
     def handle_svg_xml(
         self, url, data
     ):  # pragma: no cover,pylint:disable=unused-argument
         try:
             soup = bs4.BeautifulSoup(data, "xml")
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
+            log.warning("[handle_svg_xml] Error: %s", str(e))
             return
 
         scripts = soup.find_all("script")
@@ -528,13 +523,13 @@ class MIMEHandler(dict):
             with window.context as ctxt:
                 try:
                     ctxt.eval(script.text)
-                except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+                except Exception as e:  # pragma: no cover  # noqa: BLE001
                     log.warning("[MIMEHANDLER (SVG+XML)][ERROR] %s", str(e))
 
     def handle_json(self, url, data):  # pylint:disable=unused-argument
         try:
             content = json.loads(data)
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             return False
 
         if not isinstance(content, dict):  # pragma: no cover
@@ -543,14 +538,14 @@ class MIMEHandler(dict):
         headers = {}
         headers["Connection"] = "keep-alive"
 
-        for key in content.keys():
+        for key in content:
             if key.lower() in ("@content.downloadurl",):
                 try:
                     log.DFT.window._navigator.fetch(
                         content[key], headers=headers, redirect_type="JSON"
                     )
-                except Exception:  # pylint:disable=broad-except
-                    pass
+                except Exception as e:  # noqa: BLE001
+                    log.warning("[handle_json] Error: %s", str(e))
 
         return True
 

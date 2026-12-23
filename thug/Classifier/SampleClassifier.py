@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # SampleClassifier.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -25,6 +23,7 @@
 #   - Converted to YARA rules
 
 import logging
+
 from .BaseClassifier import BaseClassifier
 
 log = logging.getLogger("Thug")

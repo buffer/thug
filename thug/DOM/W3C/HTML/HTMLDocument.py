@@ -1,18 +1,16 @@
-#!/usr/bin/env python
+# HTMLDocument.py
 
 import logging
-
 from urllib.parse import urlparse
 
 import bs4
-
 from lxml.html import builder as E
 from lxml.html import tostring
 
 from thug.DOM.W3C.Core.Document import Document
+
 from .HTMLBodyElement import HTMLBodyElement
 from .text_property import text_property
-
 
 log = logging.getLogger("Thug")
 
@@ -162,9 +160,7 @@ class HTMLDocument(Document):
     def anchors(self):
         from .HTMLCollection import HTMLCollection
 
-        nodes = [
-            f for f in self.doc.find_all("a") if "name" in f.attrs and f.attrs["name"]
-        ]
+        nodes = [f for f in self.doc.find_all("a") if f.attrs.get("name")]
         return HTMLCollection(self.doc, nodes)
 
     @property
@@ -197,11 +193,7 @@ class HTMLDocument(Document):
     def links(self):
         from .HTMLCollection import HTMLCollection
 
-        nodes = [
-            f
-            for f in self.doc.find_all(["a", "area"])
-            if "href" in f.attrs and f.attrs["href"]
-        ]
+        nodes = [f for f in self.doc.find_all(["a", "area"]) if f.attrs.get("href")]
         return HTMLCollection(self.doc, nodes)
 
     @property
@@ -436,7 +428,7 @@ class HTMLDocument(Document):
 
             try:
                 handler = getattr(self._win.doc.DFT, f"handle_{name}", None)
-            except Exception:  # pragma: no cover,pylint:disable=broad-except
+            except Exception:  # pragma: no cover  # noqa: BLE001
                 handler = getattr(log.DFT, f"handle_{name}", None)
 
             if handler:
@@ -462,7 +454,7 @@ class HTMLDocument(Document):
 
             try:
                 handler = getattr(self._win.doc.DFT, f"handle_{name}", None)
-            except Exception:  # pragma: no cover,pylint:disable=broad-except
+            except Exception:  # pragma: no cover  # noqa: BLE001
                 handler = getattr(log.DFT, f"handle_{name}", None)
 
             if handler:

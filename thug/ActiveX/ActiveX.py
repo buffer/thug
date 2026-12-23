@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # ActiveX.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -18,6 +16,7 @@
 
 # import new
 import logging
+
 from .CLSID import CLSID
 
 log = logging.getLogger("Thug")

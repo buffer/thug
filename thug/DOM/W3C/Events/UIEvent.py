@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# UIEvent.py
 
 from .Event import Event
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# EventException.py
 
 from thug.DOM.JSClass import JSClass
 

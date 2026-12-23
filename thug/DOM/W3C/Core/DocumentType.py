@@ -1,16 +1,16 @@
-#!/usr/bin/env python
+# DocumentType.py
 
 import logging
 import re
 
-from .Node import Node
 from .NamedNodeMap import NamedNodeMap
+from .Node import Node
 
 log = logging.getLogger("Thug")
 
 
 class DocumentType(Node):
-    RE_DOCTYPE = re.compile(r"^(\w+)", re.M + re.S)
+    RE_DOCTYPE = re.compile(r"^(\w+)", re.MULTILINE + re.DOTALL)
 
     def __init__(self, doc, tag):
         Node.__init__(self, doc, tag)

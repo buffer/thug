@@ -1,9 +1,9 @@
-import os
-import hashlib
-import string
-import random
 import errno
+import hashlib
 import logging
+import os
+import random
+import string
 
 log = logging.getLogger("Thug")
 
@@ -32,12 +32,10 @@ class TextStream:
 
     @property
     def AtEndOfStream(self):
-        if self._currentLine in (self._Line,) and self._currentColumn in (
-            self._Column - 1,
-        ):
-            return True
-
-        return False
+        return bool(
+            self._currentLine in (self._Line,)
+            and self._currentColumn in (self._Column - 1,)
+        )
 
     def Read(self, characters):
         consume = characters
@@ -96,7 +94,7 @@ class TextStream:
         sstring = _str_string.split("\n")
 
         if len(self.stream) == self._Line - 1:
-            self.stream.append(str())
+            self.stream.append("")
 
         self.stream[self._Line - 1] += sstring[0]
         self._Column += len(sstring[0])
@@ -107,7 +105,7 @@ class TextStream:
 
         for i in range(1, lines_no):
             self._Line += 1
-            self.stream.append(str())
+            self.stream.append("")
             self.stream[self._Line - 1] = sstring[i]
             self._Column += len(sstring[i])
 

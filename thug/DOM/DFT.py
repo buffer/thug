@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # DFT.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -16,26 +14,21 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import types
-import operator
-import re
 import base64
 import logging
-
-from urllib.parse import unquote
-from urllib.parse import urljoin
+import operator
+import re
+import types
+from typing import ClassVar
+from urllib.parse import unquote, urljoin
 
 import bs4
-
-from bs4.element import NavigableString
-from bs4.element import CData
-from bs4.element import Script
-
+from bs4.element import CData, NavigableString, Script
 from cssutils.parse import CSSParser
 
 from thug.ActiveX.ActiveX import _ActiveXObject
-from thug.DOM.W3C import w3c
 from thug.DOM.AsyncPrefetcher import AsyncPrefetcher
+from thug.DOM.W3C import w3c
 
 log = logging.getLogger("Thug")
 
@@ -79,25 +72,25 @@ class DFT:
         "unload",
     )
 
-    window_on_events = ["on" + e for e in window_events]
+    window_on_events: ClassVar[list] = ["on" + e for e in window_events]
 
     window_storage_events = ("storage",)
-    window_on_storage_events = ["on" + e for e in window_storage_events]
+    window_on_storage_events: ClassVar[list] = ["on" + e for e in window_storage_events]
     _on_events = window_on_events + window_on_storage_events
 
     user_detection_events = (
         "mousemove",
         "scroll",
     )
-    on_user_detection_events = ["on" + e for e in user_detection_events]
+    on_user_detection_events: ClassVar[list] = ["on" + e for e in user_detection_events]
 
-    async_prefetch_tags = ["script", "img"]
+    async_prefetch_tags: ClassVar[list] = ["script", "img"]
 
     def __init__(self, window, **kwds):
         self.window = window
         self.window.doc.DFT = self
         self.anchors = []
-        self.forms = kwds["forms"] if "forms" in kwds else []
+        self.forms = kwds.get("forms", [])
         self._context = None
         self.async_prefetcher = AsyncPrefetcher(window)
         log.DFT = self
@@ -140,8 +133,8 @@ class DFT:
 
     def get_evtObject(self, elem, evtType):
         from thug.DOM.W3C.Events.Event import Event
-        from thug.DOM.W3C.Events.MouseEvent import MouseEvent
         from thug.DOM.W3C.Events.HTMLEvent import HTMLEvent
+        from thug.DOM.W3C.Events.MouseEvent import MouseEvent
 
         evtObject = None
 
@@ -293,7 +286,7 @@ class DFT:
         else:  # pragma: no cover
             try:
                 handler = getattr(self.context.locals, h, None)
-            except Exception:  # pylint:disable=broad-except
+            except Exception:  # noqa: BLE001
                 handler = None
 
         return handler
@@ -301,7 +294,7 @@ class DFT:
     def set_event_handler_attributes(self, elem):
         try:
             attrs = elem.attrs
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             return
 
         if "language" in list(attrs.keys()) and attrs["language"].lower() not in (
@@ -362,7 +355,7 @@ class DFT:
         try:
             handler = self.get_event_handler(tag.attrs["onerror"])
             handler.call()
-        except Exception as e:  # pylint:disable=broad-except
+        except Exception as e:  # noqa: BLE001
             log.warning("[ERROR][_handle_onerror] %s", str(e))
 
     @property
@@ -402,7 +395,7 @@ class DFT:
     def _handle_jnlp(self, data, headers, params):
         try:
             soup = bs4.BeautifulSoup(data, "lxml")
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.info("[ERROR][_handle_jnlp] %s", str(e))
             return
 
@@ -410,7 +403,7 @@ class DFT:
         if jnlp is None:
             return  # pragma: no cover
 
-        codebase = jnlp.attrs["codebase"] if "codebase" in jnlp.attrs else ""
+        codebase = jnlp.attrs.get("codebase", "")
 
         log.ThugLogging.add_behavior_warn(
             description="[JNLP Detected]", method="Dynamic Analysis"
@@ -434,7 +427,7 @@ class DFT:
                 self.window._navigator.fetch(
                     url, headers=headers, redirect_type="JNLP", params=params
                 )
-            except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
                 log.info("[ERROR][_handle_jnlp] %s", str(e))
 
     def do_handle_params(self, _object):
@@ -445,18 +438,17 @@ class DFT:
             if name is None:
                 continue  # pragma: no cover
 
-            if name.lower() in ("param",):
-                if all(
-                    p in child.attrs
-                    for p in (
-                        "name",
-                        "value",
-                    )
-                ):
-                    params[child.attrs["name"].lower()] = child.attrs["value"]
+            if name.lower() in ("param",) and all(
+                p in child.attrs
+                for p in (
+                    "name",
+                    "value",
+                )
+            ):
+                params[child.attrs["name"].lower()] = child.attrs["value"]
 
-                    if "type" in child.attrs:
-                        params["type"] = child.attrs["type"]
+                if "type" in child.attrs:
+                    params["type"] = child.attrs["type"]
 
             if name.lower() in ("embed",):
                 self.handle_embed(child)
@@ -503,7 +495,7 @@ class DFT:
                 self.window._navigator.fetch(
                     params[key], headers=headers, redirect_type="params", params=params
                 )
-            except Exception as e:  # pylint:disable=broad-except
+            except Exception as e:  # noqa: BLE001
                 log.info("[ERROR][do_handle_params] %s", str(e))
 
         for key, value in params.items():
@@ -530,7 +522,7 @@ class DFT:
 
                 if response:
                     self._handle_jnlp(response.content, headers, params)
-            except Exception as e:  # pylint:disable=broad-except
+            except Exception as e:  # noqa: BLE001
                 log.info("[ERROR][do_handle_params] %s", str(e))
 
         for p in ("source", "data", "archive"):
@@ -548,7 +540,7 @@ class DFT:
             self.window._navigator.fetch(
                 url, headers=headers, redirect_type="params", params=params
             )
-        except Exception as e:  # pylint:disable=broad-except
+        except Exception as e:  # noqa: BLE001
             log.info("[ERROR][do_params_fetch] %s", str(e))
 
     def do_handle_params_source(self, params, headers):
@@ -597,7 +589,7 @@ class DFT:
                 self.window._navigator.fetch(
                     codebase, redirect_type="object codebase", params=params
                 )
-            except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
                 log.info("[ERROR][handle_object] %s", str(e))
 
         if data and not log.HTTPSession.is_data_uri(data):
@@ -608,7 +600,7 @@ class DFT:
                 self.window._navigator.fetch(
                     data, redirect_type="object data", params=params
                 )
-            except Exception as e:  # pylint:disable=broad-except
+            except Exception as e:  # noqa: BLE001
                 log.info("[ERROR][handle_object] %s", str(e))
 
         if not log.ThugOpts.Personality.isIE():
@@ -656,7 +648,7 @@ class DFT:
                 try:
                     oldState = params.pop()
                     ctx.eval(f"{oldState.strip()} = 3;")  # pragma: no cover
-                except Exception as e:  # pylint:disable=broad-except
+                except Exception as e:  # noqa: BLE001
                     log.info("[ERROR][_handle_script_for_event] %s", str(e))
 
     def get_script_handler(self, script):
@@ -665,7 +657,7 @@ class DFT:
             language = script.get("type", None)
 
         if language is None:
-            return getattr(self, "handle_javascript")
+            return getattr(self, "handle_javascript", None)
 
         if language.lower() in (
             "jscript.compact",
@@ -675,7 +667,7 @@ class DFT:
 
         try:
             _language = language.lower().split("/")[-1]
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             log.warning("[SCRIPT] Unhandled script type: %s", language)
             return None
 
@@ -735,7 +727,7 @@ class DFT:
         try:
             s.text = response.text
             return True
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             return self.handle_external_javascript_text_last_attempt(s, response)
 
     def handle_external_javascript_text_last_attempt(
@@ -754,7 +746,7 @@ class DFT:
 
         try:
             s.text = js.decode(enc["encoding"])
-        except Exception as e:  # pylint:disable=broad-except
+        except Exception as e:  # noqa: BLE001
             log.warning(
                 "[ERROR][handle_external_javascript_text_last_attempt] %s", str(e)
             )
@@ -789,7 +781,7 @@ class DFT:
 
         try:
             response = self.window._navigator.fetch(src, redirect_type="script src")
-        except Exception as e:  # pylint:disable=broad-except
+        except Exception as e:  # noqa: BLE001
             log.info("[ERROR][handle_external_javascript] %s", str(e))
             return
 
@@ -912,7 +904,7 @@ class DFT:
         try:
             log.ThugLogging.log_file(text, url, sampletype="VBS")
             log.VBSClassifier.classify(url, text)
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.info("[ERROR][handle_vbscript_text] %s", str(e))
 
         hook = getattr(self, "do_handle_vbscript_text_hook", None)
@@ -927,7 +919,7 @@ class DFT:
                     log.ThugLogging.Features.increase_url_count()
 
                 self.window._navigator.fetch(url, redirect_type="VBS embedded URL")
-        except Exception as e:  # pylint:disable=broad-except
+        except Exception as e:  # noqa: BLE001
             log.info("[ERROR][handle_vbscript_text] %s", str(e))
 
     def handle_vbs(self, script):
@@ -1007,7 +999,7 @@ class DFT:
                 body=payload,
                 redirect_type="form",
             )
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.info("[ERROR][do_handle_form] %s", str(e))
             return
 
@@ -1060,7 +1052,7 @@ class DFT:
 
         try:
             self.window._navigator.fetch(src, headers=headers, redirect_type="embed")
-        except Exception as e:  # pylint:disable=broad-except
+        except Exception as e:  # noqa: BLE001
             log.info("[ERROR][handle_embed] %s", str(e))
 
     def handle_applet(self, applet):
@@ -1086,7 +1078,7 @@ class DFT:
             self.window._navigator.fetch(
                 archive, headers=headers, redirect_type="applet", params=params
             )
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.info("[ERROR][handle_applet] %s", str(e))
 
     def handle_meta(self, meta):
@@ -1120,14 +1112,13 @@ class DFT:
         if (
             log.ThugOpts.Personality.isIE()
             and log.ThugOpts.Personality.browserMajorVersion >= 8
-        ):
-            if http_equiv.lower() in ("x-ua-compatible",):
-                self.window.doc.compatible = content
+        ) and http_equiv.lower() in ("x-ua-compatible",):
+            self.window.doc.compatible = content
 
-                if "emulate" in content.lower():
-                    log.ThugLogging.log_classifier(
-                        "x-ua-compatible", log.ThugLogging.url, content
-                    )
+            if "emulate" in content.lower():
+                log.ThugLogging.log_classifier(
+                    "x-ua-compatible", log.ThugLogging.url, content
+                )
 
     def force_handle_meta_x_ua_compatible(self):
         for meta in self.window.doc.doc.find_all("meta"):
@@ -1194,7 +1185,7 @@ class DFT:
 
         try:
             response = self.window._navigator.fetch(url, redirect_type="meta")
-        except Exception as e:  # pylint:disable=broad-except
+        except Exception as e:  # noqa: BLE001
             log.info("[ERROR][handle_meta_refresh] %s", str(e))
             return
 
@@ -1233,7 +1224,7 @@ class DFT:
 
         try:
             response = self.window._navigator.fetch(src, redirect_type=redirect_type)
-        except Exception as e:  # pylint:disable=broad-except
+        except Exception as e:  # noqa: BLE001
             log.info("[ERROR][handle_frame] %s", str(e))
             return
 
@@ -1289,7 +1280,7 @@ class DFT:
 
             try:
                 self.window._navigator.fetch(url, redirect_type="font face")
-            except Exception as e:  # pylint:disable=broad-except
+            except Exception as e:  # noqa: BLE001
                 log.info("[ERROR][do_handle_font_face_rule] %s", str(e))
                 return
 
@@ -1300,7 +1291,7 @@ class DFT:
 
         try:
             sheet = cssparser.parseString(style.encode_contents())
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.info("[ERROR][handle_style] %s", str(e))
             return
 
@@ -1354,11 +1345,11 @@ class DFT:
             try:
                 data = base64.b64decode(h[1])
                 self._check_decode_data_uri(data, opts)
-            except Exception:  # pylint:disable=broad-except
+            except Exception:  # noqa: BLE001
                 try:
                     data = base64.b64decode(unquote(h[1]).strip())
                     self._check_decode_data_uri(data, opts)
-                except Exception:  # pragma: no cover,pylint:disable=broad-except
+                except Exception:  # pragma: no cover  # noqa: BLE001
                     log.warning("[WARNING] Error while handling data URI: %s", data)
                     return None
 
@@ -1412,7 +1403,7 @@ class DFT:
 
         try:
             response = self.window._navigator.fetch(href, redirect_type="anchor")
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.info("[ERROR][handle_a] %s", str(e))
             return
 
@@ -1459,7 +1450,7 @@ class DFT:
             response = self.window._navigator.fetch(
                 href, redirect_type="link", disable_download_prevention=is_favicon
             )
-        except Exception as e:  # pylint:disable=broad-except
+        except Exception as e:  # noqa: BLE001
             log.info("[ERROR][handle_link] %s", str(e))
             return
 
@@ -1489,7 +1480,7 @@ class DFT:
 
         try:
             self.window._navigator.fetch(src, redirect_type="img")
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.info("[ERROR][handle_img] %s", str(e))
             self._handle_onerror(img)
 
@@ -1531,8 +1522,8 @@ class DFT:
         handler = None
 
         try:
-            handler = getattr(self, f"handle_{str(name.lower())}", None)
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+            handler = getattr(self, f"handle_{name.lower()!s}", None)
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.warning("[ERROR][do_handle] %s", str(e))
 
         child._soup = soup
@@ -1574,7 +1565,7 @@ class DFT:
 
             try:
                 value = int(attrs[key].split("px")[0])
-            except Exception:  # pragma: no cover,pylint:disable=broad-except
+            except Exception:  # pragma: no cover  # noqa: BLE001
                 value = None
 
             if not value:
@@ -1605,7 +1596,7 @@ class DFT:
                 log.ThugLogging.url if log.ThugOpts.local else self.window.url,
                 str(soup),
             )
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.info("[ERROR][run_htmlclassifier] %s", str(e))
 
     def do_window_open(self, url, content):
@@ -1701,19 +1692,19 @@ class DFT:
         for evt in self.handled_on_events:
             try:
                 self.handle_window_event(evt)
-            except Exception:  # pragma: no cover,pylint:disable=broad-except
+            except Exception:  # pragma: no cover  # noqa: BLE001
                 log.warning("[handle_events] Event %s not properly handled", evt)
 
         for evt in self.handled_on_events:
             try:
                 self.handle_document_event(evt)
-            except Exception:  # pragma: no cover,pylint:disable=broad-except
+            except Exception:  # pragma: no cover  # noqa: BLE001
                 log.warning("[handle_events] Event %s not properly handled", evt)
 
         for evt in self.handled_events:
             try:
                 self.handle_element_event(evt)
-            except Exception:  # pragma: no cover,pylint:disable=broad-except
+            except Exception:  # pragma: no cover  # noqa: BLE001
                 log.warning("[handle_events] Event %s not properly handled", evt)
 
         self.run_htmlclassifier(soup)

@@ -1,21 +1,21 @@
-#!/usr/bin/env python
+# thugctrl.py
+
 """Thug Control
 
 Send commands to Thug
 
 """
 
-import json
-import datetime
 import argparse
 import configparser
-
+import datetime
+import json
 from urllib.parse import urlparse
 
 import pika
 
 
-class ThugCtrl(object):
+class ThugCtrl:
     """Thug remote control"""
 
     def __init__(
@@ -69,7 +69,7 @@ class ThugCtrl(object):
                 delivery_mode=2,
             ),
         )
-        print(" [x] Sent %r" % (message,))
+        print(f" [x] Sent {message!r}")
         connection.close()
 
     def process(self, url):
@@ -94,7 +94,7 @@ class ThugCtrl(object):
         self.send_command(data)
 
 
-class ThugCollect(object):
+class ThugCollect:
     """A class collecting thug results"""
 
     def process(self, data):
@@ -122,8 +122,7 @@ class ThugCollect(object):
 
         channel.queue_declare(queue=self.rqueue, durable=True)
         print(
-            " [*] Waiting for messages on %s %s To exit press CTRL+C"
-            % (self.rhost, self.rqueue)
+            f" [*] Waiting for messages on {self.rhost} {self.rqueue} To exit press CTRL+C"
         )
 
         channel.basic_qos(prefetch_count=1)

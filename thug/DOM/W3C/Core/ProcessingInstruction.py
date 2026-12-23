@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# ProcessingInstruction.py
 
 from .Node import Node
 

@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # History.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -18,8 +16,8 @@
 
 import logging
 
-from .JSClass import JSClass
 from .Alexa import Alexa
+from .JSClass import JSClass
 
 log = logging.getLogger("Thug")
 

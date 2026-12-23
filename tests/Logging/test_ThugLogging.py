@@ -1,12 +1,15 @@
-import os
+# ruff: noqa: SIM115
+
 import logging
+import os
+from typing import ClassVar
 
 import thug
-from thug.ThugAPI.ThugOpts import ThugOpts
+from thug.Classifier.SampleClassifier import SampleClassifier
+from thug.Classifier.URLClassifier import URLClassifier
 from thug.DOM.HTTPSession import HTTPSession
 from thug.Logging.ThugLogging import ThugLogging
-from thug.Classifier.URLClassifier import URLClassifier
-from thug.Classifier.SampleClassifier import SampleClassifier
+from thug.ThugAPI.ThugOpts import ThugOpts
 
 configuration_path = thug.__configuration_path__
 
@@ -14,7 +17,7 @@ log = logging.getLogger("Thug")
 log.configuration_path = configuration_path
 log.personalities_path = thug.__personalities_path__ if configuration_path else None
 
-log.PyHooks = dict()
+log.PyHooks = {}
 log.ThugOpts = ThugOpts()
 log.HTTPSession = HTTPSession()
 log.URLClassifier = URLClassifier()
@@ -29,7 +32,7 @@ class TestThugLogging:
     content = b"sample, content"
     cwd_path = os.path.dirname(os.path.realpath(__file__))
     jar_path = os.path.join(cwd_path, os.pardir, "test_files/sample.jar")
-    sample = {
+    sample: ClassVar[dict] = {
         "sha1": "b13d13733c4c9406fd0e01485bc4a34170b7d326",
         "sha256": "459bf0aeda19633c8e757c05ee06b8121a51217cea69ce60819bb34092a296a0",
         "type": "JAR",
@@ -126,13 +129,13 @@ class TestThugLogging:
 
         log.ThugOpts.cert_logging = True
         thug_logging.log_certificate("url", self.cert)
-        assert "%s" % (self.cert,) in caplog.text
+        assert f"{self.cert}" in caplog.text
 
         log.ThugOpts.verbose = False
 
     def test_log_honeyagent(self):
         log.ThugOpts.file_logging = True
-        path = "%s.json" % (self.sample["md5"],)
+        path = "{}.json".format(self.sample["md5"])
         thug_logging.log_honeyagent(os.getcwd(), self.sample, self.content)
         assert self.content in open(path, "rb").read()
 

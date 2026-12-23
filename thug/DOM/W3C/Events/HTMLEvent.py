@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLEvent.py
 
 from .Event import Event
 

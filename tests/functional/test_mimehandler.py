@@ -3,7 +3,7 @@ import os
 from thug.ThugAPI.ThugAPI import ThugAPI
 
 
-class TestMIMEHandler(object):
+class TestMIMEHandler:
     cwd_path = os.path.dirname(os.path.realpath(__file__))
     misc_path = os.path.join(cwd_path, os.pardir, "samples/misc")
 
@@ -16,7 +16,7 @@ class TestMIMEHandler(object):
         thug.disable_download_prevent()
         thug.log_init(url)
 
-        m = getattr(thug, "run_{}".format(type_))
+        m = getattr(thug, f"run_{type_}")
         m(url)
 
         records = [r.message for r in caplog.records]

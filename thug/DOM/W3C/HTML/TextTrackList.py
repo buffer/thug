@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# TextTrackList.py
 
 from .HTMLCollection import HTMLCollection
 

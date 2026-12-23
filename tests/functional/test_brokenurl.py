@@ -5,7 +5,7 @@ from thug.ThugAPI.ThugAPI import ThugAPI
 log = logging.getLogger("Thug")
 
 
-class TestBrokenURL(object):
+class TestBrokenURL:
     def do_perform_test(self, caplog, url, expected):
         thug = ThugAPI()
 

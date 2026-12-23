@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # Storage.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -50,7 +48,7 @@ class Storage(OrderedDict, JSClass):
     def setItem(self, key, value):
         from thug.DOM.W3C.Events.StorageEvent import StorageEvent
 
-        oldvalue = self[key] if key in self else None
+        oldvalue = self.get(key, None)
         super().__setitem__(key, value)
         log.WebTracking.inspect_storage_setitem(self, key, value)
 
@@ -67,7 +65,7 @@ class Storage(OrderedDict, JSClass):
     def removeItem(self, key):
         from thug.DOM.W3C.Events.StorageEvent import StorageEvent
 
-        oldvalue = self[key] if key in self else None
+        oldvalue = self.get(key, None)
         super().__delitem__(key)
         log.WebTracking.inspect_storage_removeitem(self, key)
 

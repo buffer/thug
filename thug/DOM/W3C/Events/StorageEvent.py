@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# StorageEvent.py
 
 from .Event import Event
 

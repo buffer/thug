@@ -1,12 +1,12 @@
-#!/usr/bin/env python
-
-import logging
+# HTMLBodyElement.py
 
 import io
+import logging
+
 import bs4
 
-from .HTMLElement import HTMLElement
 from .attr_property import attr_property
+from .HTMLElement import HTMLElement
 
 log = logging.getLogger("Thug")
 
@@ -31,7 +31,7 @@ class HTMLBodyElement(HTMLElement):
         for tag in self.tag.contents:
             try:
                 html.write(str(tag))
-            except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
                 log.warning("[HTMLBodyElement] innerHTML warning: %s", str(e))
 
         return html.getvalue()

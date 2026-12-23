@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # MongoUtils.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -16,8 +14,8 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import sys
 import getopt
+import sys
 
 MONGO_MODULE = True
 
@@ -29,7 +27,7 @@ except ImportError:
     MONGO_MODULE = False
 
 
-class MongoUtils(object):
+class MongoUtils:
     def __init__(self, host="localhost", port=27017):
         self.__check_mongo_module()
         self.__init_db(host, port)
@@ -50,7 +48,7 @@ class MongoUtils(object):
 
         try:
             connection = client(host, int(port))
-        except Exception:
+        except Exception:  # noqa: BLE001
             print("[MongoUtils] MongoDB instance not available")
             sys.exit(0)
 
@@ -84,7 +82,7 @@ class MongoUtils(object):
                 continue
 
             url = urls[0]["url"]
-            print("%s\t| %s\t| %s" % (analysis["_id"], url, analysis["timestamp"]))
+            print("{}\t| {}\t| {}".format(analysis["_id"], url, analysis["timestamp"]))
 
     def remove_analysis(self, analysis):
         analysis_id = analysis["_id"]

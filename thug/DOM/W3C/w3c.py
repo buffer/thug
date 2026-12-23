@@ -1,6 +1,7 @@
-#!/usr/bin/env python
+# w3c.py
 
 import logging
+
 import bs4
 
 log = logging.getLogger("Thug")

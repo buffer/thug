@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLSpanElement.py
 
 from .HTMLElement import HTMLElement
 

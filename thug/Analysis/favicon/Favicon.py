@@ -13,5 +13,5 @@ class Favicon:
 
             row, col = dhash.dhash_row_col(image)
             return dhash.format_hex(row, col)
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             return None

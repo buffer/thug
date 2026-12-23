@@ -1,16 +1,16 @@
-# coding=utf-8
-import os
 import logging
+import os
+from typing import ClassVar
 
 import pytest
 
 import thug
-from thug.ThugAPI.ThugOpts import ThugOpts
-from thug.Logging.modules.MongoDB import MongoDB
-from thug.ThugAPI.ThugVulnModules import ThugVulnModules
-from thug.Logging.ThugLogging import ThugLogging
-from thug.Encoding.Encoding import Encoding
 from thug.DOM.HTTPSession import HTTPSession
+from thug.Encoding.Encoding import Encoding
+from thug.Logging.modules.MongoDB import MongoDB
+from thug.Logging.ThugLogging import ThugLogging
+from thug.ThugAPI.ThugOpts import ThugOpts
+from thug.ThugAPI.ThugVulnModules import ThugVulnModules
 
 configuration_path = thug.__configuration_path__
 
@@ -23,7 +23,7 @@ log.ThugLogging = ThugLogging()
 log.ThugVulnModules = ThugVulnModules()
 log.Encoding = Encoding()
 log.HTTPSession = HTTPSession()
-log.PyHooks = dict()
+log.PyHooks = {}
 
 
 IN_GITHUB_ACTIONS = os.getenv("GITHUB_ACTIONS") == "true" and os.getenv(
@@ -38,7 +38,7 @@ class TestMongoDB:
     desc = "sample-desc"
     cert = "sample-cert"
 
-    file_data = {
+    file_data: ClassVar[dict] = {
         "sha1": "b13d13733c4c9406fd0e01485bc4a34170b7d326",
         "data": data,
         "sha256": "459bf0aeda19633c8e757c05ee06b8121a51217cea69ce60819bb34092a296a0",

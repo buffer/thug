@@ -1,8 +1,8 @@
 # Microsoft XMLDOM
 
-import logging
 import base64
 import binascii
+import logging
 
 log = logging.getLogger("Thug")
 
@@ -21,7 +21,7 @@ class Node:
                 return base64.b64decode(self.text)
             if self._dataType in ("bin.hex",):
                 return binascii.unhexlify(self.text)
-        except Exception as e:  # pylint:disable=broad-except
+        except Exception as e:  # noqa: BLE001
             log.info("[ERROR][getNodeTypedValue] %s", str(e))
 
         return self.text

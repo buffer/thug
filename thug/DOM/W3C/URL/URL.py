@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # URL.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -181,7 +179,7 @@ class URL(JSClass):
     username = property(get_username, set_username)
 
     def createObjectURL(self, obj):
-        objurl = f"blob://{self.b_url}/{str(uuid.uuid4())}"
+        objurl = f"blob://{self.b_url}/{uuid.uuid4()!s}"
         log.UrlObjects[objurl] = obj
         return objurl
 

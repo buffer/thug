@@ -1,15 +1,14 @@
 import logging
 import time
-
-from mock import patch
+from unittest.mock import patch
 
 import thug
-from thug.ThugAPI.ThugOpts import ThugOpts
-from thug.ThugAPI.Watchdog import Watchdog
+from thug.Classifier.SampleClassifier import SampleClassifier
+from thug.Classifier.URLClassifier import URLClassifier
 from thug.DOM.HTTPSession import HTTPSession
 from thug.Logging.ThugLogging import ThugLogging
-from thug.Classifier.URLClassifier import URLClassifier
-from thug.Classifier.SampleClassifier import SampleClassifier
+from thug.ThugAPI.ThugOpts import ThugOpts
+from thug.ThugAPI.Watchdog import Watchdog
 
 configuration_path = thug.__configuration_path__
 
@@ -27,7 +26,7 @@ log.ThugLogging = ThugLogging()
 @patch("os.kill")
 class TestWatchDog:
     def callback(self, signum, frame):
-        log.warning("Signal no. is {}".format(signum))
+        log.warning(f"Signal no. is {signum}")
 
     def test_watch(self, os_kill):
         with Watchdog(0, callback=self.callback):

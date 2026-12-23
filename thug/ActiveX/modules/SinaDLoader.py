@@ -20,7 +20,7 @@ def DownloadAndInstall(self, url):
 
     try:
         self._window._navigator.fetch(url, redirect_type="SinaDLoader Exploit")
-    except Exception:  # pylint:disable=broad-except
+    except Exception:  # noqa: BLE001
         log.ThugLogging.add_behavior_warn(
             "[SinaDLoader Downloader ActiveX] Fetch failed"
         )

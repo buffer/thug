@@ -1,15 +1,14 @@
-#!/usr/bin/env python
+# Element.py
 
 import logging
 import random
-
 from urllib.parse import urlsplit
 
 from thug.DOM.W3C.Style.CSS.ElementCSSInlineStyle import ElementCSSInlineStyle
 
+from .ClassList import ClassList
 from .DOMException import DOMException
 from .Node import Node
-from .ClassList import ClassList
 
 log = logging.getLogger("Thug")
 
@@ -97,7 +96,7 @@ class Element(Node, ElementCSSInlineStyle):
 
         try:
             s = self.tag.select(selectors)
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             return NodeList(self.doc, [])
 
         return NodeList(self.doc, s)
@@ -105,7 +104,7 @@ class Element(Node, ElementCSSInlineStyle):
     def _querySelector(self, selectors):
         try:
             s = self.tag.select(selectors)
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             return None
 
         return (
@@ -173,26 +172,28 @@ class Element(Node, ElementCSSInlineStyle):
 
         return_as_url = False
 
-        if log.ThugOpts.Personality.isIE():
-            if log.ThugOpts.Personality.browserMajorVersion < 8:
-                # flags parameter is only supported in Internet Explorer earlier
-                # than version 8.
-                #
-                # A value of 0 means that the search is case-insensitive and the
-                # returned value does not need to be converted. Other values can
-                # be any combination of the following integer constants with the
-                # bitwise OR operator:
-                #
-                # 1   Case-sensitive search
-                # 2   Returns the value as a string
-                # 4   Returns the value as an URL
-                if not flags & 1:
-                    name = name.lower()
+        if (
+            log.ThugOpts.Personality.isIE()
+            and log.ThugOpts.Personality.browserMajorVersion < 8
+        ):
+            # flags parameter is only supported in Internet Explorer earlier
+            # than version 8.
+            #
+            # A value of 0 means that the search is case-insensitive and the
+            # returned value does not need to be converted. Other values can
+            # be any combination of the following integer constants with the
+            # bitwise OR operator:
+            #
+            # 1   Case-sensitive search
+            # 2   Returns the value as a string
+            # 4   Returns the value as an URL
+            if not flags & 1:
+                name = name.lower()
 
-                if flags & 4:
-                    return_as_url = True
+            if flags & 4:
+                return_as_url = True
 
-        value = self.tag.attrs[name] if name in self.tag.attrs else None
+        value = self.tag.attrs.get(name, None)
 
         if isinstance(value, list):
             value = " ".join(value)
@@ -250,7 +251,7 @@ class Element(Node, ElementCSSInlineStyle):
                 response = self.doc.window._navigator.fetch(
                     value, redirect_type="element workaround"
                 )
-            except Exception:  # pylint:disable=broad-except
+            except Exception:  # noqa: BLE001
                 return
 
             if response is None or not response.ok:

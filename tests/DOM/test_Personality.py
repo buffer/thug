@@ -1,10 +1,9 @@
 import logging
 
 import thug
-
 from thug.DOM.Personality import Personality
-from thug.ThugAPI.ThugVulnModules import ThugVulnModules
 from thug.ThugAPI.ThugOpts import ThugOpts
+from thug.ThugAPI.ThugVulnModules import ThugVulnModules
 
 log = logging.getLogger("Thug")
 
@@ -17,7 +16,7 @@ log.ThugOpts = ThugOpts()
 log.ThugOpts.useragent = "winxpie60"
 
 
-class TestPersonality(object):
+class TestPersonality:
     def test_personality(self):
         personality = Personality()
 

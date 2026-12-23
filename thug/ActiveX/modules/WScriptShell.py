@@ -1,14 +1,14 @@
-import string
-import time
+import hashlib
+import logging
 import random
 import re
-import logging
-import hashlib
+import string
+import time
+
 import pefile
 
 from thug.ActiveX.modules.WScriptExec import WScriptExec
-from thug.OS.Windows import win32_registry
-from thug.OS.Windows import win32_registry_map
+from thug.OS.Windows import win32_registry, win32_registry_map
 
 log = logging.getLogger("Thug")
 
@@ -53,8 +53,8 @@ def _doRun(self, p, stage):
     try:
         pefile.PE(data=p, fast_load=True)
         return
-    except Exception:  # pylint:disable=broad-except
-        pass
+    except Exception as e:  # noqa: BLE001
+        log.ThugLogging.add_behavior_warn(f"[WScript.Shell ActiveX] _doRun error {e!s}")
 
     if not isinstance(p, str):
         return  # pragma: no cover
@@ -101,8 +101,10 @@ def _doRun(self, p, stage):
 
         try:
             response = self._window._navigator.fetch(url, redirect_type="doRun")
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
-            continue
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
+            log.ThugLogging.add_behavior_warn(
+                f"[WScript.Shell ActiveX] _doRun error {e!s}"
+            )
 
         if response is None or not response.ok:
             continue  # pragma: no cover

@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # ThugPlugins.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -16,11 +14,12 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
+import logging
 import os
 import sys
-import logging
-from zope.interface.verify import verifyObject
+
 from zope.interface.exceptions import BrokenImplementation
+from zope.interface.verify import verifyObject
 
 import thug
 from thug.Plugins.IPlugin import IPlugin

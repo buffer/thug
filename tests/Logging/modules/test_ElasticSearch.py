@@ -1,15 +1,14 @@
-import os
-import logging
 import configparser
-
-from mock import patch
+import logging
+import os
+from unittest.mock import patch
 
 import pytest
 
 import thug
 from thug.Logging.modules.ElasticSearch import ElasticSearch
-from thug.ThugAPI.ThugVulnModules import ThugVulnModules
 from thug.ThugAPI.ThugOpts import ThugOpts
+from thug.ThugAPI.ThugVulnModules import ThugVulnModules
 
 log = logging.getLogger("Thug")
 

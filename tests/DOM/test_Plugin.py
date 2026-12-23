@@ -1,7 +1,7 @@
 from thug.DOM.Plugin import Plugin
 
 
-class TestPlugin(object):
+class TestPlugin:
     def test_items(self):
         plugin = Plugin()
 

@@ -1,9 +1,8 @@
 import logging
 
 import thug
-
-from thug.ThugAPI.ThugOpts import ThugOpts
 from thug.DOM.JSInspector import JSInspector
+from thug.ThugAPI.ThugOpts import ThugOpts
 
 configuration_path = thug.__configuration_path__
 
@@ -25,7 +24,7 @@ class WindowDict(dict):
         return self[key]
 
 
-class TestJSInspector(object):
+class TestJSInspector:
     def test_dump_url(self):
         window = WindowDict()
         window.url = last_url

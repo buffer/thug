@@ -1,6 +1,7 @@
-#!/usr/bin/env python
+# DocumentFragment.py
 
 import logging
+
 import bs4
 
 from .Node import Node
@@ -53,7 +54,7 @@ class DocumentFragment(Node):
 
         try:
             s = self.tag.select(selectors)
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             return NodeList(self.doc, [])
 
         return NodeList(self.doc, s)
@@ -61,7 +62,7 @@ class DocumentFragment(Node):
     def _querySelector(self, selectors):
         try:
             s = self.tag.select(selectors)
-        except Exception:  # pragma: no cover,pylint:disable=broad-except
+        except Exception:  # pragma: no cover  # noqa: BLE001
             return None
 
         return (

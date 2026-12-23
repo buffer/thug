@@ -1,12 +1,12 @@
-import os
 import logging
+import os
 
 from thug.ThugAPI.ThugAPI import ThugAPI
 
 log = logging.getLogger("Thug")
 
 
-class TestWebTracking(object):
+class TestWebTracking:
     cwd_path = os.path.dirname(os.path.realpath(__file__))
     misc_path = os.path.join(cwd_path, os.pardir, "samples/misc")
 
@@ -22,7 +22,7 @@ class TestWebTracking(object):
         thug.set_ssl_verify()
         thug.log_init(url)
 
-        m = getattr(thug, "run_{}".format(type_))
+        m = getattr(thug, f"run_{type_}")
         m(url)
 
         records = [r.message for r in caplog.records]

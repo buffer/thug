@@ -1,7 +1,7 @@
 from thug.DOM.W3C.Views.AbstractView import AbstractView
 
 
-class TestViews(object):
+class TestViews:
     def testAbstractView(self):
         view = AbstractView()
 

@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # JSInspector.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -57,7 +55,7 @@ class JSInspector:
                 log.ThugLogging.add_behavior_warn(
                     f"[eval] Deobfuscated argument: {script}"
                 )
-            except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
                 log.warning("[JSInspector] dump_eval warning: %s", str(e))
 
             log.JSClassifier.classify(self.dump_url, script)
@@ -90,7 +88,7 @@ class JSInspector:
                 log.ThugLogging.add_behavior_warn(
                     f"[document.write] Deobfuscated argument: {html}"
                 )
-            except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
                 log.warning("[JSInspector] dump_write warning: %s", str(e))
 
             log.HTMLClassifier.classify(self.dump_url, html)
@@ -118,19 +116,19 @@ class JSInspector:
             if "\\u" in self.script:  # pragma: no cover
                 try:
                     result = self.ctxt.eval(self.script.replace("\\u", "%u"))
-                except Exception as e:  # pylint:disable=broad-except
+                except Exception as e:  # noqa: BLE001
                     log.warning("[JSInspector] %s", str(e))
         except SyntaxError:
             try:
                 result = self.ctxt.eval(ast.literal_eval(f"'{self.script}'"))
-            except Exception as e:  # pylint:disable=broad-except
+            except Exception as e:  # noqa: BLE001
                 log.warning("[JSInspector] %s", str(e))
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.warning("[JSInspector] %s", str(e))
 
         try:
             self.dump()
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.warning("[JSInspector] Dumping failed (%s)", str(e))
 
         return result

@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # ElasticSearch.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -17,9 +15,9 @@
 # MA  02111-1307  USA
 #
 
-import os
-import logging
 import configparser
+import logging
+import os
 
 try:
     import elasticsearch

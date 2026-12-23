@@ -1,14 +1,10 @@
-import os
-import string
-import random
 import logging
+import os
+import random
+import string
 
-from thug.ActiveX.modules import WScriptShell
-from thug.ActiveX.modules import TextStream
-from thug.ActiveX.modules import File
-from thug.ActiveX.modules import Folder
-from thug.OS.Windows import win32_files
-from thug.OS.Windows import win32_folders
+from thug.ActiveX.modules import File, Folder, TextStream, WScriptShell
+from thug.OS.Windows import win32_files, win32_folders
 
 log = logging.getLogger("Thug")
 
@@ -61,10 +57,7 @@ def FileExists(self, filespec):  # pylint:disable=unused-argument
     if filespec.lower() in win32_files:
         return True
 
-    if getattr(log, "TextFiles", None) and filespec in log.TextFiles:
-        return True
-
-    return False
+    return getattr(log, "TextFiles", None) and filespec in log.TextFiles
 
 
 def FolderExists(self, folder):  # pylint:disable=unused-argument

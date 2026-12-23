@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# NodeList.py
 
 import logging
 
@@ -21,7 +21,7 @@ class NodeList(JSClass):
     def item(self, index):
         return (
             log.DOMImplementation.createHTMLElement(self.doc, self.nodes[index])
-            if index in range(0, len(self.nodes))
+            if index in range(len(self.nodes))
             else None
         )
 

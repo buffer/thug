@@ -22,7 +22,7 @@ def installAppMgr(self, url):
 
     try:
         self._window._navigator.fetch(url, redirect_type="CVE-2008-4388")
-    except Exception:  # pylint:disable=broad-except
+    except Exception:  # noqa: BLE001
         log.ThugLogging.add_behavior_warn(
             "[Symantec AppStream LaunchObj ActiveX] Fetch failed"
         )

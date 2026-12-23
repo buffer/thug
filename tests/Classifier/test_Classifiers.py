@@ -1,6 +1,6 @@
-import os
 import hashlib
 import logging
+import os
 
 from thug.ThugAPI.ThugAPI import ThugAPI
 

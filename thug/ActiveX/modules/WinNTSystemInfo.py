@@ -1,6 +1,6 @@
-import string
-import random
 import logging
+import random
+import string
 
 log = logging.getLogger("Thug")
 

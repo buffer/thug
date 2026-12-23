@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# EntityReference.py
 
 import bs4
 

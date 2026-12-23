@@ -1,12 +1,13 @@
-import os
+# ruff: noqa: E731,RUF100
+
 import logging
-from mock import patch
-from mock import Mock
+import os
+from unittest.mock import Mock, patch
 
 import thug
 from thug.Analysis.honeyagent import HoneyAgent
-from thug.ThugAPI.ThugOpts import ThugOpts
 from thug.Logging.ThugLogging import ThugLogging
+from thug.ThugAPI.ThugOpts import ThugOpts
 
 configuration_path = thug.__configuration_path__
 
@@ -14,7 +15,7 @@ log = logging.getLogger("Thug")
 log.personalities_path = thug.__personalities_path__ if configuration_path else None
 
 log.ThugOpts = ThugOpts()
-log.PyHooks = dict()
+log.PyHooks = {}
 
 log.configuration_path = configuration_path
 log.ThugLogging = ThugLogging()
@@ -60,7 +61,7 @@ class TestHoneyAgent:
         with open(jar_path, "rb") as f:
             data = f.read()
 
-        json_data = lambda: {  # noqa: E731
+        json_data = lambda: {
             "result": {
                 "files": {"file": "test"},
                 "yara": {"heuristics": [{"rule": "LocalFileAccess"}]},

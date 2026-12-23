@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # SampleLogging.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -16,14 +14,15 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import os
 import base64
-import logging
 import hashlib
-import zipfile
+import logging
+import os
 import tempfile
-import pefile
+import zipfile
+
 import magic
+import pefile
 
 log = logging.getLogger("Thug")
 
@@ -59,7 +58,7 @@ class SampleLogging:
 
         try:
             pefile.PE(data=data, fast_load=True)
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             return False
 
         return True
@@ -68,7 +67,7 @@ class SampleLogging:
     def get_imphash(data):
         try:
             pe = pefile.PE(data=data)
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             return None
 
         return pe.get_imphash()
@@ -102,8 +101,8 @@ class SampleLogging:
         try:
             with zipfile.ZipFile(jar) as z:
                 result = any(t.endswith(".class") for t in z.namelist())
-        except Exception:  # pylint:disable=broad-except
-            pass
+        except Exception as e:  # noqa: BLE001
+            log.warning("[is_jar] Error: %s", str(e))
 
         os.remove(jar)
         return result
@@ -113,7 +112,7 @@ class SampleLogging:
             return False  # pragma: no cover
 
         data = data.encode() if isinstance(data, str) else data
-        return data.startswith(b"CWS") or data.startswith(b"FWS")
+        return data.startswith((b"CWS", b"FWS"))
 
     def is_doc(self, data):
         if len(data) > self.MAX_DOC_FILE_SIZE:

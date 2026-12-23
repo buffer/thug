@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# bool_property.py
 
 
 def bool_property(name, attrtype=bool, readonly=False, default=False, novalue=False):

@@ -1,12 +1,12 @@
-import os
 import logging
+import os
 
 from thug.ThugAPI.ThugAPI import ThugAPI
 
 log = logging.getLogger("Thug")
 
 
-class TestMiscSamplesIE(object):
+class TestMiscSamplesIE:
     cwd_path = os.path.dirname(os.path.realpath(__file__))
     misc_path = os.path.join(cwd_path, os.pardir, "samples/misc")
 

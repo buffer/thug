@@ -1,10 +1,11 @@
-#!/usr/bin/env python
+# HTMLIFrameElement.py
 
 import logging
 
 from thug.DOM import W3C
-from .HTMLElement import HTMLElement
+
 from .attr_property import attr_property
+from .HTMLElement import HTMLElement
 
 log = logging.getLogger("Thug")
 

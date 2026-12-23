@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # BaseClassifier.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -16,10 +14,9 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import os
-import operator
 import logging
-
+import operator
+import os
 from urllib.parse import urlparse
 
 import yara

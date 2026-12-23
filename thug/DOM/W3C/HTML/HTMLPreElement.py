@@ -1,7 +1,7 @@
-#!/usr/bin/env python
+# HTMLPreElement.py
 
-from .HTMLElement import HTMLElement
 from .attr_property import attr_property
+from .HTMLElement import HTMLElement
 
 
 class HTMLPreElement(HTMLElement):

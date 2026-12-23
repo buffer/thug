@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# Attr.py
 
 import bs4
 
@@ -62,9 +62,8 @@ class Attr(Node):
     # Introduced in DOM Level 2
     @property
     def ownerElement(self):
-        if self.parent:
-            if self.parent.nodeType == Node.ELEMENT_NODE:
-                return self.parent
+        if self.parent and self.parent.nodeType == Node.ELEMENT_NODE:
+            return self.parent
 
         return None
 
@@ -84,10 +83,9 @@ class Attr(Node):
         return self._specified
 
     def getValue(self):
-        if self.parent:
-            if self.parent.tag.has_attr(self.attr):
-                self._specified = True
-                return self.parent.tag[self.attr]
+        if self.parent and self.parent.tag.has_attr(self.attr):
+            self._specified = True
+            return self.parent.tag[self.attr]
 
         return self._value
 

@@ -1,7 +1,7 @@
 import sys
 
-from thug.thug import Thug
 from thug.Plugins import ThugPlugins
+from thug.thug import Thug
 
 THUG = Thug([])
 ThugPlugins.PLUGINS_PATH = "thug/Plugins/plugins/"

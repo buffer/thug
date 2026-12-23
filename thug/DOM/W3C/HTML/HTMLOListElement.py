@@ -1,8 +1,8 @@
-#!/usr/bin/env python
+# HTMLOListElement.py
 
-from .HTMLElement import HTMLElement
 from .attr_property import attr_property
 from .bool_property import bool_property
+from .HTMLElement import HTMLElement
 
 
 class HTMLOListElement(HTMLElement):

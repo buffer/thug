@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# CSSStyleDeclaration.py
 
 import logging
 

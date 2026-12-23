@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # Navigator.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -17,17 +15,19 @@
 # MA  02111-1307  USA
 
 
-import os
 import hashlib
 import logging
+import os
 
+from .HTTPSessionException import (
+    AboutBlank,
+    FetchForbidden,
+    InvalidUrl,
+    ThresholdExpired,
+)
 from .JSClass import JSClass
 from .MimeTypes import MimeTypes
 from .Plugins import Plugins
-from .HTTPSessionException import AboutBlank
-from .HTTPSessionException import FetchForbidden
-from .HTTPSessionException import InvalidUrl
-from .HTTPSessionException import ThresholdExpired
 
 log = logging.getLogger("Thug")
 
@@ -342,13 +342,12 @@ class Navigator(JSClass):
             "iframe",
             "http-redirect",
             "meta",
-        ):
-            if log.HTTPSession.check_equal_urls(url, last_url):  # pragma: no cover
-                log.ThugLogging.add_behavior_warn(
-                    f"[Skipping {redirect_type} redirection] {last_url} -> {url}",
-                    snippet=snippet,
-                )
-                return None
+        ) and log.HTTPSession.check_equal_urls(url, last_url):  # pragma: no cover
+            log.ThugLogging.add_behavior_warn(
+                f"[Skipping {redirect_type} redirection] {last_url} -> {url}",
+                snippet=snippet,
+            )
+            return None
 
         if redirect_type:
             log.ThugLogging.add_behavior_warn(

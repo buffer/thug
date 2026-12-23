@@ -1,7 +1,7 @@
-#!/usr/bin/env python
+# HTMLParagraphElement.py
 
-from .HTMLElement import HTMLElement
 from .attr_property import attr_property
+from .HTMLElement import HTMLElement
 
 
 class HTMLParagraphElement(HTMLElement):

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# EventTarget.py
 
 import logging
 
@@ -55,7 +55,7 @@ class EventTarget:
         def attachEvent(self, eventType, handler, prio=False):
             return self._attachEvent(eventType, handler, prio)
 
-        setattr(self.__class__, "attachEvent", attachEvent)
+        self.__class__.attachEvent = attachEvent
 
     def __init_event_methods(self):
         self.removeEventListener = self._removeEventListener
@@ -63,7 +63,7 @@ class EventTarget:
         def addEventListener(self, eventType, listener, capture=False):
             return self._addEventListener(eventType, listener, capture)
 
-        setattr(self.__class__, "addEventListener", addEventListener)
+        self.__class__.addEventListener = addEventListener
 
     def __insert_listener(self, eventType, listener, capture, prio):
         # A document element or other object may have more than one event
@@ -122,8 +122,8 @@ class EventTarget:
 
         try:
             self.tag._listeners.remove((eventType, listener, capture))
-        except Exception:  # pylint:disable=broad-except
-            pass
+        except Exception as e:  # noqa: BLE001
+            log.warning("[_removeEventListener] Error: %s", str(e))
 
     def _attachEvent(self, eventType, handler, prio=False):
         log.debug("_attachEvent(%s, \n%r)", eventType, handler)
@@ -167,7 +167,7 @@ class EventTarget:
         return capture_listeners, bubbling_listeners
 
     def _do_dispatch(self, c, evtObject):
-        eventType, listener, capture = c  # pylint:disable=unused-variable
+        _eventType, listener, _capture = c  # pylint:disable=unused-variable
 
         self.doc.window.event = evtObject
 
@@ -183,8 +183,8 @@ class EventTarget:
     def do_dispatch(self, c, evtObject):
         try:
             self._do_dispatch(c, evtObject)
-        except Exception as e:  # pylint:disable=broad-except
-            eventType, listener, capture = c  # pylint:disable=unused-variable
+        except Exception as e:  # noqa: BLE001
+            eventType, _listener, _capture = c  # pylint:disable=unused-variable
             log.warning(
                 "[WARNING] Error while dispatching %s event (%s)", eventType, str(e)
             )
@@ -201,7 +201,9 @@ class EventTarget:
         if evtObject._stoppedPropagation:  # pragma: no cover
             return
 
-        capture_listeners, bubbling_listeners = self._get_listeners(tag.parent, evtType)  # pylint:disable=unused-variable
+        capture_listeners, _bubbling_listeners = self._get_listeners(
+            tag.parent, evtType
+        )  # pylint:disable=unused-variable
         for c in capture_listeners:
             evtObject.currentTarget = tag.parent._node
             self.do_dispatch(c, evtObject)
@@ -217,7 +219,7 @@ class EventTarget:
             if evtObject._stoppedPropagation:  # pragma: no cover
                 continue
 
-            capture_listeners, bubbling_listeners = self._get_listeners(node, evtType)  # pylint:disable=unused-variable
+            _capture_listeners, bubbling_listeners = self._get_listeners(node, evtType)  # pylint:disable=unused-variable
             for c in bubbling_listeners:
                 evtObject.currentTarget = node._node
                 self.do_dispatch(c, evtObject)

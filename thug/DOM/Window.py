@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # Window.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -16,36 +14,32 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import sched
-import time
-import logging
-import traceback
-import numbers
 import collections.abc
 import datetime
+import logging
+import numbers
 import random
+import sched
+import time
+import traceback
 import types
-
+from typing import ClassVar
 from urllib.parse import unquote
 
 import bs4
 
 from thug.ActiveX.ActiveX import _ActiveXObject
+from thug.DOM.W3C import URL, File, w3c
 from thug.Java.java import java
 
-from thug.DOM.W3C import w3c
-from thug.DOM.W3C import File
-from thug.DOM.W3C import URL
-from .JSClass import JSClass
-from .JSClass import JSClassConstructor
-from .JSClass import JSClassPrototype
-from .JSInspector import JSInspector
-from .Navigator import Navigator
-from .Location import Location
-from .Screen import Screen
-from .History import History
 from .CCInterpreter import CCInterpreter
+from .History import History
+from .JSClass import JSClass, JSClassConstructor, JSClassPrototype
+from .JSInspector import JSInspector
 from .LocalStorage import LocalStorage
+from .Location import Location
+from .Navigator import Navigator
+from .Screen import Screen
 from .SessionStorage import SessionStorage
 from .w3c_bindings import w3c_bindings
 
@@ -54,7 +48,7 @@ log = logging.getLogger("Thug")
 
 
 class Window(JSClass):
-    __symbols__ = set()
+    __symbols__: ClassVar[set] = set()
 
     class Timer:
         max_loops = 3
@@ -83,7 +77,7 @@ class Window(JSClass):
 
             try:
                 sched.run()
-            except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
                 log.warning("[Timer] Scheduler error: %s", str(e))
 
         def stop(self):
@@ -105,7 +99,7 @@ class Window(JSClass):
                         self.code()
                     else:
                         ctx.eval(self.code)
-                except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+                except Exception as e:  # pragma: no cover
                     log.warning("Error while handling timer callback (%s)", str(e))
 
                     if log.ThugOpts.Personality.isIE():
@@ -355,7 +349,7 @@ class Window(JSClass):
 
     def _do_ActiveXObject(self, cls, typename="name"):
         if cls.lower() in ("htmlfile",):
-            setattr(self.doc, "Script", self)
+            self.doc.Script = self
             return self.doc
 
         return _ActiveXObject(self, cls, typename)
@@ -532,7 +526,6 @@ class Window(JSClass):
         selection is a selection object.
         """
         log.warning("[Window] getSelection()")
-        return None
 
     def home(self):
         """
@@ -817,7 +810,7 @@ class Window(JSClass):
         self.location = location
         return 0
 
-    def _execScript(self, code, language="JScript"):  # pylint:disable=useless-return
+    def _execScript(self, code, language="JScript"):
         if log.ThugOpts.code_logging:
             log.ThugLogging.add_code_snippet(code, language, "Contained_Inside")
 
@@ -826,8 +819,6 @@ class Window(JSClass):
 
         if language.lower().startswith("vbs"):
             log.DFT.handle_vbscript_text(code)
-
-        return None
 
     def __init_window_personality(self):
         if log.ThugOpts.Personality.isIE():
@@ -847,10 +838,11 @@ class Window(JSClass):
             return
 
     def __init_window_personality_IE(self):
+        from thug.DOM.W3C.DOMParser import DOMParser
+
         from .ClipboardData import ClipboardData
         from .Console import Console
         from .External import External
-        from thug.DOM.W3C.DOMParser import DOMParser
 
         log.ThugOpts.activex_ready = False
 
@@ -894,13 +886,14 @@ class Window(JSClass):
         log.ThugOpts.activex_ready = True
 
     def __init_window_personality_Firefox(self):
+        from thug.DOM.W3C.DOMParser import DOMParser
+
         from .Components import Components
         from .Console import Console
         from .Crypto import Crypto
         from .Map import Map
         from .MozConnection import mozConnection
         from .Sidebar import Sidebar
-        from thug.DOM.W3C.DOMParser import DOMParser
 
         self.document = self._document
         self.DOMParser = DOMParser
@@ -950,10 +943,11 @@ class Window(JSClass):
                 ctxt.eval("delete Array.isArray;")
 
     def __init_window_personality_Chrome(self):
+        from thug.DOM.W3C.DOMParser import DOMParser
+
         from .Chrome import Chrome
         from .Console import Console
         from .External import External
-        from thug.DOM.W3C.DOMParser import DOMParser
 
         self.document = self._document
         self.DOMParser = DOMParser
@@ -985,8 +979,9 @@ class Window(JSClass):
             self.URLSearchParams = URL.URLSearchParams
 
     def __init_window_personality_Safari(self):
-        from .Console import Console
         from thug.DOM.W3C.DOMParser import DOMParser
+
+        from .Console import Console
 
         self.document = self._document
         self.DOMParser = DOMParser
@@ -1049,7 +1044,7 @@ class Window(JSClass):
                 log.ThugLogging.add_code_snippet(
                     script, "Javascript", "Contained_Inside"
                 )
-        except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+        except Exception as e:  # pragma: no cover  # noqa: BLE001
             log.warning("[Window] JSClassifier error: %s", str(e))
 
         if tag:
@@ -1057,7 +1052,7 @@ class Window(JSClass):
         else:
             try:
                 body = self.doc.body
-            except Exception:  # pragma: no cover,pylint:disable=broad-except
+            except Exception:  # pragma: no cover  # noqa: BLE001
                 # This code is for when you are desperate :)
                 body = self.doc.getElementsByTagName("body")[0]
 
@@ -1079,7 +1074,7 @@ class Window(JSClass):
 
     def unescape(self, s):
         i = 0
-        sc = str()
+        sc = ""
 
         if len(s) > 16:
             log.ThugLogging.shellcodes.add(s)
@@ -1121,7 +1116,7 @@ class Window(JSClass):
         return _ActiveXObject(self, "microsoft.xmlhttp")
 
     def _DeferredListDataComplete(self):  # pragma: no cover
-        for name in self.context.locals.keys():
+        for name in self.context.locals:
             local = getattr(self.context.locals, name, None)
             if not local:
                 continue
@@ -1132,7 +1127,7 @@ class Window(JSClass):
 
             try:
                 self._navigator.fetch(rootFolder, redirect_type="Sharepoint")
-            except Exception:  # pylint:disable=broad-except
+            except Exception:  # noqa: BLE001
                 log.warning(traceback.format_exc())
 
     def getComputedStyle(self, element, pseudoelt=None):  # pylint:disable=unused-argument
@@ -1151,7 +1146,7 @@ class Window(JSClass):
 
             try:
                 response = self._navigator.fetch(url, redirect_type="window open")
-            except Exception:  # pylint:disable=broad-except
+            except Exception:  # noqa: BLE001
                 return None
 
             if response is None or not response.ok:
@@ -1166,7 +1161,7 @@ class Window(JSClass):
                 log.HTMLClassifier.classify(
                     log.ThugLogging.url if log.ThugOpts.local else url, html
                 )
-            except Exception as e:  # pragma: no cover,pylint:disable=broad-except
+            except Exception as e:  # pragma: no cover  # noqa: BLE001
                 log.warning("[Window] HTMLClassifier error: %s", str(e))
 
             content_type = response.headers.get(
@@ -1198,9 +1193,8 @@ class Window(JSClass):
         for spec in specs.split(","):
             spec = [s.strip() for s in spec.split("=")]
 
-            if len(spec) == 2:
-                if spec[0] in ["width", "height", "left", "top"]:
-                    kwds[spec[0]] = int(spec[1])
+            if len(spec) == 2 and spec[0] in ["width", "height", "left", "top"]:
+                kwds[spec[0]] = int(spec[1])
 
         if name in ["_blank", "_parent", "_self", "_top"]:
             kwds["target"] = name

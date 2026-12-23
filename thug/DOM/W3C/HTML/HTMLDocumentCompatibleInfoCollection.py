@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# HTMLDocumentCompatibleInfoCollection.py
 
 from .HTMLCollection import HTMLCollection
 

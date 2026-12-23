@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # MongoDB.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -16,14 +14,14 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import os
 import base64
-import logging
-import datetime
 import configparser
+import datetime
+import logging
+import os
 
-import pymongo
 import gridfs
+import pymongo
 from pymongo.errors import DuplicateKeyError
 
 import thug
@@ -73,7 +71,7 @@ class MongoDB:
 
         try:
             connection = client(self.opts["host"])
-        except Exception:  # pylint:disable=broad-except
+        except Exception:  # noqa: BLE001
             log.warning("[MongoDB] MongoDB instance not available")
             self.enabled = False
             return
@@ -447,7 +445,7 @@ class MongoDB:
         @data  data to encode properly
         """
         if not data:
-            return str()
+            return ""
 
         try:
             if isinstance(data, str):
@@ -459,7 +457,7 @@ class MongoDB:
 
             return enc_data.replace("\n", "").strip() if drop_spaces else enc_data
         except UnicodeDecodeError:  # pragma: no cover
-            return str()
+            return ""
 
     def add_code_snippet(
         self, snippet, language, relationship, tag, method="Dynamic Analysis"

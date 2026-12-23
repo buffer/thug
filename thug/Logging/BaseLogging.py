@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # BaseLogging.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -16,11 +14,11 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA  02111-1307  USA
 
-import os
+import datetime
 import errno
 import hashlib
 import logging
-import datetime
+import os
 import tempfile
 
 log = logging.getLogger("Thug")
@@ -72,7 +70,7 @@ class BaseLogging:
 
         if os.path.exists(thug_csv):
             with open(thug_csv, encoding="utf-8", mode="r") as fd:
-                for line in fd.readlines():
+                for line in fd:
                     if line == csv_line:
                         return
 

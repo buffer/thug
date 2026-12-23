@@ -5,7 +5,7 @@ from thug.ThugAPI.ThugAPI import ThugAPI
 log = logging.getLogger("Thug")
 
 
-class TestImageProcessing(object):
+class TestImageProcessing:
     def do_perform_test(self, caplog, url, expected, type_="remote"):
         thug = ThugAPI()
 
@@ -18,7 +18,7 @@ class TestImageProcessing(object):
         thug.set_json_logging()
         thug.log_init(url)
 
-        m = getattr(thug, "run_{}".format(type_))
+        m = getattr(thug, f"run_{type_}")
         m(url)
 
         records = [r.message for r in caplog.records]

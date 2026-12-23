@@ -1,13 +1,15 @@
-import os
+# ruff: noqa: S112
+
 import json
 import logging
+import os
 
 from thug.ThugAPI.ThugAPI import ThugAPI
 
 log = logging.getLogger("Thug")
 
 
-class TestFeatures(object):
+class TestFeatures:
     cwd_path = os.path.dirname(os.path.realpath(__file__))
     features_path = os.path.join(cwd_path, os.pardir, "samples/features")
     expected_path = os.path.join(cwd_path, "features.json")
@@ -37,7 +39,7 @@ class TestFeatures(object):
         for r in caplog.records:
             try:
                 features = json.dumps(r)
-            except Exception:
+            except Exception:  # noqa: BLE001
                 continue
 
             if not isinstance(features, dict):

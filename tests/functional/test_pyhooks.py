@@ -1,12 +1,12 @@
-import os
 import logging
+import os
 
 from thug.ThugAPI.ThugAPI import ThugAPI
 
 log = logging.getLogger("Thug")
 
 
-class TestPyHooks(object):
+class TestPyHooks:
     cwd_path = os.path.dirname(os.path.realpath(__file__))
     misc_path = os.path.join(cwd_path, os.pardir, "samples/misc")
     exploits_path = os.path.join(cwd_path, os.pardir, "samples/exploits")
@@ -39,7 +39,7 @@ class TestPyHooks(object):
         thug.register_pyhook("ThugLogging", "log_classifier", self.log_classifier_hook)
         thug.log_init(url)
 
-        m = getattr(thug, "run_{}".format(type_))
+        m = getattr(thug, f"run_{type_}")
         m(url)
 
         records = [r.message for r in caplog.records]

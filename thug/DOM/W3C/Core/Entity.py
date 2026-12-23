@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+# Entity.py
 
 from .Node import Node
 

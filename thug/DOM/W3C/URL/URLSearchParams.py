@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # URLSearchParams.py
 #
 # This program is free software; you can redistribute it and/or modify
@@ -33,7 +31,7 @@ class URLSearchParams(JSClass):
             return
 
         if not isinstance(params, str):
-            for name in params.keys():
+            for name in params.keys():  # noqa: SIM118
                 if name not in self.search_params:
                     self.search_params[name] = []
 
@@ -41,8 +39,7 @@ class URLSearchParams(JSClass):
 
             return
 
-        if params.startswith("?"):
-            params = params[1:]
+        params = params.removeprefix("?")
 
         for item in params.split("&"):
             sitem = item.split("=")
