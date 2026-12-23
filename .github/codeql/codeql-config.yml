@@ -1,0 +1,6 @@
+name: "CodeQL config"
+
+paths-ignore:
+  - tests/samples/**
+  - thug/conf/scripts/eval.js
+  - thug/conf/scripts/write.js
