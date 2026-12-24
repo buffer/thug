@@ -14,10 +14,10 @@ jobs:
 
     steps:
       - name: STEP 1. Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: STEP 2. Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -31,6 +31,7 @@ jobs:
         run: |
           git clone https://github.com/buffer/libemu.git
           cd libemu
+          git checkout bf443cb08546db92f572b45738a5bb20259c7cad
           autoreconf -v -i
           ./configure
           sudo make install
@@ -56,20 +57,20 @@ jobs:
           sudo sysctl -w vm.max_map_count=262144
 
       - name: STEP 8. Setup ElasticSearch
-        uses: elastic/elastic-github-actions/elasticsearch@master
+        uses: elastic/elastic-github-actions/elasticsearch@98431b45a60cbb6ace481778827bc8e11f12fd65 # master (no release tag)
         with:
           stack-version: 8.11.0
           security-enabled: false
 
       - name: STEP 9. Setup MongoDB
-        uses: DigiPie/mongo-action@v2.0.1
+        uses: DigiPie/mongo-action@6d27db18a4ce1bb707cd221e3408e5c7a8590c8c # v2.0.1
 
       - name: STEP 10. Test Thug
         run: |
           tox
 
       - name: STEP 11. Upload coverage report to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: true
