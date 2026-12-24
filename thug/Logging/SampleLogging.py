@@ -158,7 +158,7 @@ class SampleLogging:
             return None
 
         p["md5"] = hashlib.md5(data).hexdigest()  # nosec
-        p["sha1"] = hashlib.sha1(data).hexdigest()  # nosec
+        p["sha1"] = hashlib.sha1(data).hexdigest()  # nosec # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1
         p["sha256"] = hashlib.sha256(data).hexdigest()
 
         if p["type"] in ("PE",):

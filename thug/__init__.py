@@ -1,4 +1,4 @@
-import importlib.resources
+import importlib.resources  # nosemgrep: python.lang.compatibility.python37.python37-compatibility-importlib2
 import os
 
 import appdirs
