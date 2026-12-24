@@ -59,7 +59,7 @@ jobs:
       - name: STEP 8. Setup ElasticSearch
         uses: elastic/elastic-github-actions/elasticsearch@98431b45a60cbb6ace481778827bc8e11f12fd65 # master (no release tag)
         with:
-          stack-version: 8.11.0
+          stack-version: 9.2.0
           security-enabled: false
 
       - name: STEP 9. Setup MongoDB
